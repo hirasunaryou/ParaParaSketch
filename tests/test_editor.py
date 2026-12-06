@@ -139,7 +139,7 @@ def test_editor():
             a.set_viewport_size({'width':w,'height':h});a.wait_for_timeout(150)
             assert js("['aside','header','.controls','.bar','#viewport'].every(s=>{const el=document.querySelector(s);return el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1})")
         click('#historyBtn')
-        assert a.locator('.logCard').count()==3
+        assert a.locator('.logCard').count()==4
         click('#dismiss')
         click('#stampBtn')
         assert a.locator('#stampShelf button').count()==12
@@ -158,7 +158,7 @@ def test_editor():
             assert im.info['duration']==500
         data=download('save','.para')
         stored=json.loads(data.read_text(encoding='utf-8'))
-        assert stored['appVersion']=='1.2.0' and stored['fps']==60 and len(stored['frames'])==3
+        assert stored['appVersion']=='1.3.0' and stored['fps']==60 and len(stored['frames'])==3
         click('#new')
         assert js('!plan.on')
         a.set_input_files('#file',data)
@@ -166,6 +166,25 @@ def test_editor():
         assert js('plan.rows[0].times===3 && plan.rows[2].kind==="wait"')
         click('#play');wait('!playing')
         assert js('at===2')
+        before=js('JSON.stringify(pack())')
+        click('#gameBtn')
+        click('#gLook');click('#gFrames')
+        assert a.locator('[data-command="costume"]').count()==1
+        click('#gStep');a.keyboard.press('ArrowRight');click('#gStep')
+        assert 'x 10　' in a.inner_text('#gXY')
+        click('#gBooks')
+        with a.expect_download() as d:
+            click('#gExport')
+        project=d.value.path()
+        assert len(json.loads(project.read_text(encoding='utf-8'))['game']['actors'][0]['pics'])==3
+        click('[data-sample="2"]')
+        click('#gStep')
+        assert a.locator('.gRow.run').count()>=4
+        click('#gBooks');a.set_input_files('#gImport',project)
+        a.locator('#gCover').wait_for(state='hidden')
+        assert a.locator('[data-command="costume"]').count()==1
+        click('#gBack')
+        assert js('JSON.stringify(pack())')==before
         print('Drawing, movement, history, save, restore, clean GIF, layout OK')
         assert not errors,errors
         browser.close()

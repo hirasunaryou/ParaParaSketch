@@ -440,6 +440,147 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
 }
 @media(max-width:380px){nav button,.controls .add,#blocksBtn,#historyBtn{font-size:10px;padding:0 3px}nav .icon{width:27px}#rate{font-size:11px}}
 @media(max-height:710px) and (min-width:711px){#stampBtn{height:25px}}
+#gameBtn{background:#6348bb;color:#fff;border:1px solid #5840af;min-height:29px;padding:0 8px;font-size:13px;border-radius:9px;font-weight:bold}
+#gameBtn:hover{background:#4c3698}
+.gEntry{display:flex;justify-content:space-between;align-items:center}
+.gEntry #demo,.gEntry #gameBtn{width:49%;padding:0 3px;font-size:12px;height:32px;min-height:26px}
+.gEntry #demo i{display:none}
+@media(max-width:850px) and (orientation:portrait){.gEntry{grid-column:3;grid-row:2}}
+@media(max-width:710px){.gEntry{grid-column:2;grid-row:3}.gEntry #demo,.gEntry #gameBtn{height:26px;font-size:11px}}
+body.gameOpen{overflow:hidden}
+#arcade[hidden],#arcade [hidden]{display:none!important}
+#arcade{position:fixed;z-index:410;top:0;right:0;bottom:0;left:0;background:#eef2f8;display:flex;flex-direction:column;text-align:left;color:#273955;font:600 14px/1.45 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#arcade button,#arcade select,#arcade input{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13px;font-weight:700;line-height:1.2;min-width:0;width:auto;max-width:100%;min-height:33px;height:auto;padding:6px 10px;margin:0;white-space:nowrap;vertical-align:middle;border:1px solid #d7e0ed;border-radius:9px;color:#334663;background:#fff;cursor:pointer;touch-action:manipulation}
+#arcade input{cursor:text;-webkit-user-select:text;user-select:text}
+#arcade button:hover:enabled{background:#eaf1ff;color:#25365b}
+#arcade button:disabled{opacity:.45;cursor:default}
+#arcade :focus-visible{outline:3px solid #36aaab;outline-offset:1px}
+#arcade label{display:inline-flex;align-items:center;white-space:nowrap;margin:0;color:#485d77}
+#arcade button+button,#arcade label select{margin-left:5px}
+.gTop,.gLine,.gBody,.gLeft,#gActors,.gDlgRow,.gLibrary{display:flex;align-items:center}
+.gLine{flex-wrap:wrap}
+.gTop{padding:9px 14px;background:#fff;border-bottom:1px solid #dbe2ed}
+.gLogo{font-size:18px;color:#5944b4;margin:0 16px}
+#arcade #gTitle{width:240px;font-size:16px;color:#233752;background:#f4f6fa}
+#gSaved{margin:0 auto 0 10px;font-size:11px;color:#277568}
+#gSaved.bad{color:#b42f26}
+.gBody{width:100%;max-width:1500px;margin:auto;flex:1;align-items:stretch;min-height:0;padding:12px}
+.gLeft{width:47%;flex:none;margin-right:12px;flex-direction:column;align-items:stretch;overflow:auto;min-height:0;padding-bottom:2px}
+.gPanel{border:1px solid #d8e1ee;border-radius:16px;background:white;padding:12px;box-shadow:0 2px 3px #293a5b08}
+.gPlay,.gCast{flex:none}
+.gControls{margin-bottom:9px}
+#arcade #gGo,#arcade .gPrimary{background:#087e69;color:white;border-color:#087562}
+#arcade #gGo:hover,#arcade .gPrimary:hover{background:#076453;color:white}
+#arcade #gReset{color:#b53734}
+#arcade #gBig{margin-left:auto}
+.gScreen{background:#e0e8ef;border-radius:12px;overflow:hidden}
+#gStage{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+.gPad{margin:9px 0 5px;justify-content:space-between}
+#arcade #gKeys button{font-size:17px;min-width:40px;height:36px;border:1px solid #c5d4e7;box-shadow:0 2px #cfdbeb;touch-action:none;-webkit-touch-callout:none}
+#arcade #gKeys button:last-child{background:#7655c9;color:white;border-color:#6943b6}
+#arcade #gKeys button.down{background:#b8dffc;box-shadow:none;transform:translateY(2px)}
+#gStats,#gXY{color:#48617b;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gTip,#gFooter,#arcade p{margin:5px 0 0;color:#546881;font-size:13px;line-height:1.6;font-weight:500}
+.gCast{margin-top:10px}
+#arcade #gAdd{margin-left:10px}
+.gCast label{margin-left:auto!important}
+#gActors{overflow-x:auto;padding:8px 1px;min-height:82px}
+#arcade #gActors button{height:70px;flex-direction:column;flex:none;width:84px;padding:2px;font-size:12px;gap:0}
+#arcade #gActors button.sel{background:#f2efff;border:2px solid #7955c9;color:#5137a4}
+#gActors canvas{width:46px;height:46px}
+#gActors span{width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center}
+#gXY{margin-left:auto}
+.gRight{flex:1;min-width:0;display:flex;flex-direction:column;padding:0;overflow:hidden}
+.gBar,.gHead{padding:11px 12px;border-bottom:1px solid #e0e6ef}
+.gBar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:60px}
+#arcade #gNew,#arcade #gAdd{background:#f0ecff;border-color:#d5cafc;color:#583eac}
+#gCode{background-color:#f9faff;background-image:radial-gradient(#dce3ed .8px,transparent .9px);background-size:14px 14px;overflow:auto;flex:1;padding:12px 16px 40px;-webkit-overflow-scrolling:touch}
+#gFooter{margin:0;padding:8px 12px;font-size:12px;border-top:1px solid #e0e6ef}
+.gScript{margin-bottom:17px;max-width:650px}
+.gRow{border:1px solid;display:flex;align-items:center;justify-content:space-between;border-radius:10px;padding:5px 6px 5px 10px;margin-top:3px;min-height:41px;position:relative;line-height:1.85;overflow-wrap:anywhere}
+.gRow:after{content:'';position:absolute;left:18px;bottom:-5px;background:inherit;border:inherit;border-top:0;width:21px;height:5px;border-radius:0 0 5px 5px;z-index:1}
+.gRow.run{box-shadow:0 0 0 2px #f8a519,inset 0 0 0 1px white}
+.gRow>div{min-width:0}
+.gRow.ev{border-radius:16px 16px 7px 7px;background:#ffdb78;border-color:#efb642;color:#704309}
+#arcade .motion,.gRow.motion{background:#deecff;color:#154e95;border-color:#abcdf6}
+#arcade .look,.gRow.look{background:#f0e5ff;color:#6440a1;border-color:#d5bcff}
+#arcade .logic,.gRow.logic{background:#ffebce;color:#884908;border-color:#f5c58b}
+#arcade .data,.gRow.data{background:#ffdfec;color:#942957;border-color:#efb6ce}
+#arcade .pen,.gRow.pen{background:#d7f5ee;color:#136650;border-color:#9cdece}
+#arcade .gRow input,#arcade .gRow select{border-color:#26364f25;min-height:30px;padding:4px 5px;margin:1px 3px;font-size:14px;color:#213554;max-width:160px}
+#arcade .gRow input[type=number]{width:59px}
+#arcade .gRow input[type=text]{width:112px}
+#arcade .gRow .more{border:none;background:#ffffff75;padding:3px 6px;min-height:29px;flex:none;margin-left:4px;font-size:18px}
+.gNest{border-left:6px solid #efbb73;padding:1px 0 3px 8px;margin-left:6px;border-radius:0 0 0 9px}
+.gNest>small{color:#915a19;margin-left:6px}
+#arcade .gPlus{margin-top:6px;border:1px dashed #95aaca;color:#416489;min-height:30px;font-size:12px}
+#gCover{position:fixed;top:0;bottom:0;left:0;right:0;background:#12214069;display:flex;align-items:center;justify-content:center;padding:12px;z-index:10}
+#gDialog{max-height:94%;width:570px;max-width:100%;overflow:auto;background:white;border-radius:17px;box-shadow:0 20px 50px #10274f26;-webkit-overflow-scrolling:touch}
+.gHead{position:sticky;top:0;z-index:2;justify-content:space-between;background:white;font-size:17px}
+#gForm{padding:14px 16px 18px}
+#arcade #gForm button{margin:3px 5px 3px 0;min-height:37px}
+#arcade #gForm .danger{color:#b12a32}
+#arcade h3{font-size:14px;margin:12px 0 3px;color:#374867}
+#arcade #gForm h3:first-child{margin-top:0}
+#arcade .gCard{display:flex;flex-direction:column;align-items:center;width:23%;margin:1%!important;padding:5px}
+#arcade .gCard canvas{width:62px;max-width:100%;height:auto}
+.gDlgRow{flex-wrap:wrap;margin:6px 0}
+#arcade .gDlgRow label{margin:4px 9px 4px 0}
+#arcade .gDlgRow input{width:85px;margin-left:5px;font-size:16px}
+#arcade .gDlgRow input[type=text]{width:175px}
+#arcade .gLibrary{width:100%;justify-content:space-between}
+#arcade .gLibrary button:first-child{flex:1;white-space:normal;text-align:left;justify-content:flex-start}
+#arcade .gLibrary button:last-child{flex:none}
+#arcade.big .gRight,#arcade.big .gCast,#arcade.big .gTop{display:none}
+#arcade.big .gBody{display:block;padding:5px}
+#arcade.big .gLeft{width:100%;max-width:calc((100vh - 160px)*1.6);min-width:300px;margin:0 auto;overflow:visible}
+@media(max-height:790px) and (min-width:901px){
+ .gScreen{max-width:calc((100vh - 388px)*1.6);min-width:292px;margin:auto}
+ #arcade.big .gScreen{max-width:none}
+ .gPanel:not(.gRight){padding:8px}.gControls{margin-bottom:6px}.gCast{margin-top:6px}
+ #arcade #gActors button{height:59px}#gActors{min-height:65px;padding:4px 1px}#gActors canvas{width:37px;height:37px}
+}
+@media(max-width:1000px){
+ .gBody{padding:7px}.gLeft{margin-right:7px}.gPlay,.gCast{padding:8px}
+ #arcade .gControls button{padding:5px 7px;font-size:12px}
+ #arcade #gKeys button{min-width:35px;padding:5px}#gCode{padding:9px}
+ #gStats,#gXY{font-size:11px}
+ #arcade .gBar button{padding:6px;font-size:12px}
+}
+@media(max-width:820px){
+ .gTop{padding:6px 8px;flex-wrap:wrap}
+ .gLogo{font-size:15px;margin:0 9px}#arcade #gTitle{width:150px}
+ .gBody{display:block;overflow:auto;width:100%;margin:0}
+ .gLeft{width:100%;margin:0;display:flex;flex-direction:row;align-items:flex-start;overflow:visible}
+ .gPlay{flex:1;min-width:0}.gCast{width:32%;margin:0 0 0 7px}
+ #gActors{flex-wrap:wrap;max-height:220px;overflow:auto}
+ #arcade #gActors button{width:46%;margin:2%}
+ .gRight{margin-top:8px;overflow:visible}#gCode{max-height:65vh;min-height:240px;flex:auto}
+ #arcade.big .gLeft{display:block}
+}
+@media(max-width:640px){
+ .gLeft{display:block}.gCast{width:100%;margin:6px 0 0}
+ #gActors{flex-wrap:nowrap}#arcade #gActors button{width:75px;margin:1px 4px 1px 0;height:58px}#gActors canvas{width:36px;height:36px}
+ .gLogo{display:none}#arcade #gTitle{width:39%;font-size:14px;margin-left:5px}
+ #gSaved{order:5;margin:3px 0 0;width:100%}
+ #arcade .gTop button{font-size:12px;padding:5px}#arcade #gBooks{margin-left:auto}
+ #arcade .gControls button{padding:4px 5px;font-size:11px}
+ #arcade .gBar button{font-size:11px}
+ #gStats{margin-left:auto}#gTip{font-size:12px}
+ #arcade .gCard{width:31%}
+ #arcade .gRow select{max-width:127px}
+ .gRow{padding-left:5px;font-size:13px}.gNest{margin-left:2px;padding-left:4px;border-width:4px}
+}
+.gGrip{display:flex;align-items:center;justify-content:center;flex:none;margin:-2px 3px -2px -7px;width:25px;height:34px;cursor:grab;touch-action:none;-webkit-touch-callout:none;font:700 21px/1 sans-serif;opacity:.67}
+#arcade .gGrip+div{flex:1}
+#arcade .gDrop{box-shadow:0 -4px #00ae91}
+.gHeld{opacity:.4}
+.gFloat{position:fixed;pointer-events:none;z-index:15;padding:9px 12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:white;background:#3f3383;box-shadow:0 4px 12px #24314b3b;border-radius:11px}
+#arcade #gForm button{white-space:normal;overflow-wrap:anywhere}
+#arcade .gHead b{flex:1}
+#arcade input[type=number]{-moz-appearance:textfield}
+#arcade input[type=number]::-webkit-inner-spin-button{display:none}
+@media(max-width:640px){.gGrip{margin-left:-4px;width:20px}}
 </style>
 </head>
 <body>
@@ -456,7 +597,7 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
  <button id="open"><i data-i="folder"></i>開く</button>
  <button id="save"><i data-i="save"></i>保存</button>
  <button class="dark" id="gif"><i data-i="download"></i>GIFにする</button>
- <button id="historyBtn" aria-haspopup="dialog" title="更新履歴を見る">v1.2.0</button><button class="icon" id="help" aria-label="使い方" title="使い方（?）"><i data-i="help"></i></button>
+ <button id="historyBtn" aria-haspopup="dialog" title="更新履歴を見る">v1.3.0</button><button class="icon" id="help" aria-label="使い方" title="使い方（?）"><i data-i="help"></i></button>
  </nav>
 </header>
 <main>
@@ -469,7 +610,7 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
  <label for="smooth">手ぶれ補正 <output id="level"></output></label>
  <input type="range" min="0" max="4" value="2" id="smooth">
  </div>
- <button id="demo"><i data-i="spark"></i>お手本を開く</button>
+ <div class="gEntry"><button id="demo">お手本</button><button id="gameBtn" aria-haspopup="dialog">ゲーム工房</button></div>
 </aside>
 <section id="work">
  <div class="bar">
@@ -494,6 +635,39 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
  <div id="strip" aria-label="コマ一覧"></div>
 </section>
 <input type="file" id="file" accept=".para,.json,application/json,application/octet-stream" hidden>
+<div id="arcade" role="dialog" aria-label="ゲーム工房" aria-modal="true" hidden>
+ <div class="gTop">
+  <button id="gBack">‹ まんがへ</button><b class="gLogo">ゲーム工房</b>
+  <input id="gTitle" maxlength="28" aria-label="ゲームの名前">
+  <span id="gSaved" role="status"></span>
+  <button id="gBooks">作品・見本</button><button id="gHelp">遊び方</button>
+ </div>
+ <div class="gBody">
+  <div class="gLeft">
+   <div class="gPanel gPlay">
+    <div class="gLine gControls">
+     <button id="gGo">⚑ スタート</button><button id="gPause">一時停止</button><button id="gStep">1コマ</button><button id="gReset">■ 戻す</button>
+     <button id="gBig">拡大</button>
+    </div>
+    <div class="gScreen"><canvas width="720" height="450" id="gStage" aria-label="ゲームのステージ"></canvas></div>
+    <div class="gLine gPad"><div id="gKeys"><button data-key="left">←</button><button data-key="up">↑</button><button data-key="down">↓</button><button data-key="right">→</button><button data-key="space">A</button></div><span id="gStats"></span></div>
+    <div id="gTip"></div>
+   </div>
+   <div class="gPanel gCast">
+    <div class="gLine"><b>キャラ</b><button id="gAdd">＋ 追加</button><label>背景 <select id="gScene"><option>星空</option><option>海の中</option><option>草原</option><option>方眼</option><option>まっ白</option></select></label></div>
+    <div id="gActors"></div>
+    <div class="gLine gInspect"><button id="gLook">絵を替える</button><button id="gEdit">設定</button><span id="gXY"></span></div>
+   </div>
+  </div>
+  <div class="gPanel gRight">
+   <div class="gLine gBar"><b id="gWhose"></b><button id="gUndo">↶ 戻す</button><button id="gRedo">↷</button><button id="gNew">＋ イベント</button></div>
+   <div id="gCode"></div>
+   <div id="gFooter">左のつまみをドラッグして移動。⋯ でコピー・削除。</div>
+  </div>
+ </div>
+ <div id="gCover" hidden><div id="gDialog" role="dialog" aria-labelledby="gHeading"><div class="gLine gHead"><b id="gHeading"></b><button id="gClose">閉じる</button></div><div id="gForm"></div></div></div>
+</div>
+
 <div id="popup" hidden>
  <div id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle" tabindex="-1">
   <div class="winTop"><h2 id="winTitle"></h2><button id="dismiss" aria-label="閉じる">×</button></div>
@@ -523,7 +697,9 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
   </div>
   <div id="stampPane" hidden><p>好きな絵を選んで、紙にポン！　指をすべらせると大きさが変わるよ。</p><div id="stampShelf"></div></div>
   <div id="logPane" hidden>
-    <div class="logCard"><b>v1.2.0　いまのバージョン</b><span>2026.12.06</span>
+    <div class="logCard"><b>v1.3.0　いまのバージョン</b><span>2026.12.06</span>
+    <h3>描いた絵がゲームになった！</h3><p>「ゲーム工房」でキャラを動かそう。合図、分身、変数、条件分岐やペンを使えるよ。4つの見本のブロックを改造してみよう。</p></div>
+    <div class="logCard"><b>v1.2.0</b><span>2026.12.06</span>
     <h3>動かし方も、自分で作ろう！</h3>
     <p>「ブロック」で好きなところをくり返したり、逆に動かしたり、途中で待ったりできるよ。毎秒60コマまでの速さと、コマ飛ばしも試せるよ。絵のスタンプは12種類。</p></div>
     <div class="logCard"><b>v1.1.0</b><span>2026.12.06</span>
@@ -548,7 +724,7 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
 <h1>パラパラまんがを作ろう</h1>
 <p><b>好きな絵を置いてみよう。</b><br>「スタンプ」で選んだら、紙をタップ。指を離す前に動かすと大きさを変えられるよ。</p>
 <p><b>ブロックで動きを作ろう。</b><br>「ブロック」→「見本を入れる」→「ためす」で見てみよう。「決定」で作品に記録。「最後にくり返す」を外すと1周で止まるよ。コマ飛ばしは各区間の最後の絵を必ず見せるよ。GIFにも順番と待ち時間が入るよ（毎秒50コマまで）。右上のバージョン番号から更新履歴を見られるよ。</p>
-<p class="touchHelp">指で紙をなぞると描けるよ。拡大したら「紙を動かす」を押して、見たいところまで紙をずらそう。もう一度押すと絵が描けるよ。</p>
+<p><b>ゲーム工房</b>で絵を動かそう。「作品・見本」からゲームを選んで、キャラの「絵を替える」で自分のまんがを使えるよ。ゲームはまんがとは別に保存されるよ。</p><p class="touchHelp">指で紙をなぞると描けるよ。拡大したら「紙を動かす」を押して、見たいところまで紙をずらそう。もう一度押すと絵が描けるよ。</p>
 <p><b>線の終わりで、指を止めてみよう。</b><br>ペンで線を引き、離さずに約0.6秒待つと、直線に整うよ。そのまま動かして向きや長さを決めよう。丸や四角も一周して止めると形が整うよ。自由に描きたいときは「長押し補正」を外そう。</p>
 <p><b>星やハートも描けるよ。</b><br>「図形一覧」で「中もぬる」や「縦横をそろえる」を選んで、使いたい形を押そう。絵と同じ色が欲しいときは「スポイト」で今のコマの色を取れるよ。</p>
 <p>以前の絵に残った細い白線は、塗った色と同じ色で「ぬる」を選び、内側をもう一度押してみよう。</p>
@@ -1508,7 +1684,7 @@ $('importFile').onclick=()=>{closeShelf();$('file').click()};
 // Keep the v1 envelope. Earlier projects default to sequential playback.
 const cache=new WeakMap();
 function pack(){
-  return {format:'ParaParaSketch',version:1,appVersion:'1.2.0',playback:plan,title:$('name').value,fps:+$('fps').value,at,
+  return {format:'ParaParaSketch',version:1,appVersion:'1.3.0',playback:plan,title:$('name').value,fps:+$('fps').value,at,
     frames:frames.map(c=>{if(!cache.has(c))cache.set(c,c.toDataURL('image/png'));return cache.get(c)})};
 }
 async function unpack(value){
@@ -1714,7 +1890,7 @@ function openWin(key,title){
 $('dismiss').onclick=hideWin;
 $('popup').onclick=function(e){if(e.target===this)hideWin()};
 document.addEventListener('keydown',function(e){
-  if(!popupKey)return;
+  if(!popupKey||popupKey==='game')return;
   if(e.key==='Escape'||e.keyCode===27){e.preventDefault();hideWin();return}
   if(e.key==='Tab'||e.keyCode===9){
     var t=Array.prototype.filter.call($('win').querySelectorAll('button,select,input'),function(el){return !el.disabled&&el.offsetWidth>0});
@@ -1915,6 +2091,849 @@ function showStamps(){
   for(var i=0;i<stampNames.length;i++)$('stampShelf').children[i].className=tool==='stamp'&&stampId===i?'chosen':'';
 }
 $('stampBtn').onclick=showStamps;
+// Game workshop: ES5, independent of the drawing timeline.
+(function(){
+var root=$('arcade'),board=$('gStage'),ctx=board.getContext('2d'),form=$('gForm');
+var game,slot,selected=0,historyG=[],future=[],world=null,handle=0,mode='edit',open=false,keys={},pressed={},mouse={x:0,y:0,down:false},drag=null;
+var prefix='para-game-v1-full-',dirtyG=false,focusBack,highlight=[],paintCache={},scene=document.createElement('canvas'),trail=document.createElement('canvas');
+scene.width=trail.width=720;scene.height=trail.height=450;
+var headings={motion:'動き',look:'見た目',logic:'制御とセンサー',data:'変数とメッセージ',pen:'ペン'};
+var events={start:'旗が押されたとき',frame:'ずっと（毎コマ）',key:'キーを押したとき',tap:'このキャラを押したとき',stage:'画面を押したとき',hit:'触れたとき',receive:'合図を受けたとき',clone:'分身したとき'};
+var fields={key:['left','right','up','down','space'],msg:['赤','青','緑','黄'],var:['得点','ライフ','A','B','自分','x','y','秒'],cmp:['≧','≦','＝','＞','＜'],color:['虹色','水色','ピンク','黄','緑','白','黒'],edge:['上','下','左','右'],axis:['左右','上下','自由'],scene:['星空','海の中','草原','方眼','まっ白']};
+var keyLabels={left:'←',right:'→',up:'↑',down:'↓',space:'A / 空白'};
+var ops={};
+function def(category,id,text,defaults,types){ops[id]={group:category,text:text,values:defaults||[],types:types?types.split(' '):[]}}
+def('motion','walk','前に % 歩進む',[6]);
+def('motion','turn','% 度回す',[15]);
+def('motion','face','向きを % 度にする',[90]);
+def('motion','xy','x %　y % へ行く',[0,0]);
+def('motion','dx','x を % ずつ変える',[5]);
+def('motion','dy','y を % ずつ変える',[5]);
+def('motion','rand','ランダムな位置へ');
+def('motion','randx','x を % 〜 % の乱数に',[-206,206]);
+def('motion','randy','y を % 〜 % の乱数に',[-120,120]);
+def('motion','control','矢印で % に動く　速さ %',['自由',6],'axis n');
+def('motion','follow','押した場所に % で近づく',[6]);
+def('motion','point','% に向ける',[1],'target');
+def('motion','bounce','端で跳ね返る');
+def('motion','wrap','端で反対側へ');
+def('motion','gravity','重力 %　地面の y %',[0.8,-103]);
+def('motion','jump','地面から % の力でジャンプ',[13]);
+def('look','say','% と % 秒言う',['こんにちは！',1],'text n');
+def('look','show','表示する');def('look','hide','隠す');
+def('look','size','大きさを % にする',[52]);
+def('look','grow','大きさを % 変える',[4]);
+def('look','costume','次のコスチューム');
+def('look','art','見た目を % にする',[0],'skin');
+def('look','bg','背景を % にする',['星空'],'scene');
+def('look','spark','キラキラを出す');
+def('logic','wait','% 秒待つ',[0.5]);
+def('logic','repeat','% 回くり返す',[5]);
+def('logic','ifKey','もし % が押されているなら',['space'],'key');
+def('logic','ifTouch','もし % に触れていたら',[1],'target');
+def('logic','ifEdge','もし % の端なら',['右'],'edge');
+def('logic','if','もし % % % なら',['得点','≧',10],'var cmp n');
+def('logic','ifTap','もし画面を押していたら');
+def('logic','clone','分身を作る');def('logic','remove','この分身を消す');
+def('logic','finish','% で終了',['クリア！'],'text');
+def('data','set','% を % にする',['得点',0],'var n');
+def('data','add','% を % 変える',['得点',1],'var n');
+def('data','random','% に % 〜 % の乱数を入れる',['A',1,6],'var n n');
+def('data','copy','% に % の値を入れる',['A','得点'],'var var');
+def('data','addVar','% に % の値を足す',['得点','A'],'var var');
+def('data','send','合図 % を送る',['赤'],'msg');
+def('pen','down','ペンを下ろす');def('pen','up','ペンを上げる');
+def('pen','ink','ペンの色 %　太さ %',['虹色',3],'color n');def('pen','erase','線を全部消す');
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function limit(v,a,b){return Math.max(a,Math.min(b,v))}
+function rng(a,b){return Math.round(a+Math.random()*(b-a))}
+function isIf(id){return id.slice(0,2)==='if'}
+function block(id,v,yes,no){return {op:id,v:v||ops[id].values.slice(),yes:yes||[],no:no||[]}}
+function script(when,code,arg){return {when:when,arg:arg||'',code:code||[]}}
+function actor(id,name,skin,x,y,size,code){return {id:id,name:name,skin:skin,x:x,y:y,size:size,dir:90,scripts:code,pics:[]}}
+function demoGame(which){
+ var b=block,s=script,a=actor,sc='得点';
+ if(which===0)return {title:'星のかけらを集めよう',scene:0,tip:'← → か、行きたい場所を押して移動。30秒で星を10個集めよう！',actors:[
+ a(1,'ロケット',7,0,-103,68,[s('frame',[b('control',['左右',10]),b('ifTap',[],[b('copy',['x','指のx'])]),b('if',['秒','≧',30],[b('finish',['タイムアップ！'])])]),s('receive',[b('say',['やった！',0.45]),b('spark')],'赤')]),
+ a(2,'ほし',12,54,86,47,[s('frame',[b('dy',[-5]),b('turn',[4]),b('if',['y','＜',-128],[b('randx'),b('set',['y',118])])]),s('hit',[b('add',[sc,1]),b('send'),b('randx'),b('set',['y',118]),b('if',[sc,'≧',10],[b('finish',['星あつめ成功！'])])],1)]),
+ a(3,'ほし 2',12,-114,14,38,[s('frame',[b('dy',[-3]),b('turn',[-4]),b('if',['y','＜',-128],[b('randx'),b('set',['y',118])])]),s('hit',[b('add',[sc,1]),b('send'),b('randx'),b('set',['y',118]),b('if',[sc,'≧',10],[b('finish',['星あつめ成功！'])])],1)])]};
+ if(which===1)return {title:'おさかな分身ショー',scene:1,tip:'泳いでいる魚をタップ！　分身の数や速さを変えてみよう。',actors:[
+ a(1,'さかな',4,-60,0,65,[s('start',[b('repeat',[7],[b('clone'),b('wait',[0.35])])]),s('clone',[b('rand'),b('random',['自分',2,6])]),
+ s('frame',[b('if',['自分','＝',0],[b('set',['自分',3])]),b('addVar',['x','自分']),b('wrap')]),
+ s('tap',[b('spark'),b('add',[sc,1]),b('rand'),b('send',['青']),b('if',[sc,'≧',12],[b('finish',['12匹みつけた！'])])])]),
+ a(2,'くじら',5,90,-76,98,[s('receive',[b('say',['ナイス！',0.6]),b('turn',[15]),b('wait',[0.18]),b('turn',[-15])],'青')])]};
+ if(which===2)return {title:'虹色の花を描く',scene:0,tip:'外側の「20度」と内側の「120度」を変えて、どんな模様になるか予想しよう。',actors:[
+ a(1,'ペン',13,0,0,24,[s('start',[b('ink'),b('down'),b('repeat',[18],[b('repeat',[3],[b('walk',[112]),b('turn',[120]),b('wait',[0.06])]),b('turn',[20])]),b('up'),b('spark'),b('say',['できた！',2])])])]};
+ if(which===3)return {title:'雲を飛びこえろ',scene:2,tip:'A・スペース・画面タップでジャンプ。雲を5つ飛びこえよう！',actors:[
+ a(1,'うさぎ',1,-125,-103,59,[s('frame',[b('gravity')]),s('key',[b('jump')],'space'),s('stage',[b('jump')]),s('hit',[b('finish',['もう一度！'])],2)]),
+ a(2,'くも',10,192,-105,54,[s('frame',[b('dx',[-6]),b('if',['x','＜',-226],[b('set',['x',229]),b('add',[sc,1]),b('if',[sc,'≧',5],[b('finish',['ジャンプ成功！'])])])])])]};
+ return {title:'わたしのゲーム',scene:3,tip:'旗でスタート。キャラを選んでイベントや命令を足そう。',actors:[a(1,'ロボット',6,0,0,65,[s('frame',[b('control')]),s('tap',[b('say'),b('spark')])])]};
+}
+fields.var.push('指のx','指のy');
+var skins=stampNames.concat(['ほし','光の玉']);
+function drawSkin(g,skin,x,y,d,frame){
+ if(skin<0){var img=paintCache[frame];if(img&&img.complete&&img.naturalWidth)g.drawImage(img,x-d/2,y-d/2,d,d);return}
+ if(skin<12){paintStamp(g,skin,x,y,d/2);return}
+ g.save();g.translate(x,y);g.scale(d/100,d/100);
+ if(skin===12){
+  g.beginPath();for(var i=0;i<10;i++){var t=Math.PI*i/5-Math.PI/2,r=i%2?26:47;g.lineTo(r*Math.cos(t),r*Math.sin(t))}
+  g.closePath();g.fillStyle='#ffcf42';g.fill();g.strokeStyle='#fff0a4';g.lineWidth=4;g.stroke();
+  dot(g,-9,-2,3,'#58382d');dot(g,9,-2,3,'#58382d');dot(g,-14,4,3,'#ff8a54');dot(g,14,4,3,'#ff8a54');
+ }else{dot(g,0,0,43,'#82fffa');dot(g,-6,-6,24,'#fff')}
+ g.restore();
+}
+function dot(g,x,y,r,color){g.fillStyle=color;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function path(g,points,color,w){
+ g.strokeStyle=color;g.lineWidth=w;g.beginPath();for(var i=0;i<points.length;i+=2)g.lineTo(points[i],points[i+1]);g.stroke();
+}
+function scenery(k){
+ var g=scene.getContext('2d'),colors=[['#141f52','#5246aa'],['#52d9e1','#084c8b'],['#8ddbf7','#fcf8da'],['#fff','#f3f7fd'],['#fff','#fff']][k];
+ var grad=g.createLinearGradient(0,0,0,450),i,j,x,y;grad.addColorStop(0,colors[0]);grad.addColorStop(1,colors[1]);g.fillStyle=grad;g.fillRect(0,0,720,450);
+ if(k===0){
+  for(i=0;i<115;i++){x=i*217%719;y=(i*i*23+53)%449;dot(g,x,y,0.8+i%5*.3,'rgba(231,239,255,.65)');if(i%13===0){path(g,[x-5,y,x+5,y],'#a5ddff',1.4);path(g,[x,y-5,x,y+5],'#a5ddff',1.4)}}
+  g.save();g.translate(610,95);g.rotate(-0.32);
+  dot(g,0,0,44,'#9881f6');dot(g,-8,-7,35,'#b6a8ff');dot(g,-19,-15,9,'#9684ef');dot(g,4,-20,5,'#a797f8');
+  g.scale(1,.24);g.beginPath();g.arc(0,0,69,-.5,Math.PI+.4);g.strokeStyle='#ffb9b3';g.lineWidth=9;g.stroke();g.restore();
+  dot(g,85,765,390,'#7584e8');dot(g,85,781,397,'#454cae');dot(g,620,903,527,'#35378f');
+ }else if(k===1){
+  for(i=0;i<27;i++){x=(i*211)%720;y=(i*i*17)%440;g.beginPath();g.arc(x,y,4+i%11,0,7);g.strokeStyle='#d6ffff69';g.lineWidth=2;g.stroke()}
+  for(i=0;i<18;i++)dot(g,i*46,475+17*Math.sin(i),68,'#13899e');
+  for(i=0;i<14;i++){x=i*63%720;for(j=-1;j<=1;j++){g.beginPath();g.moveTo(x,451);g.quadraticCurveTo(x+j*27,415,x+j*17,365+36*Math.cos(i+j));g.strokeStyle=i%2?'#2ab4a9':'#0a7187';g.lineWidth=10;g.stroke()}}
+ }else if(k===2){
+  dot(g,594,77,47,'#fff1ad');for(i=0;i<6;i++){dot(g,92+i*142,568,312+i%3*19,'#8fd7b2')}
+  for(i=0;i<8;i++)dot(g,i*131,558,241+i%3*10,'#56bb97');
+  g.fillStyle='#b6e486';g.fillRect(0,420,720,30);g.fillStyle='#76b969';g.fillRect(0,427,720,23);
+  for(i=0;i<42;i++)dot(g,i*37%720,431+i*i%18,2,'#a2d875');
+ }else if(k===3){
+  for(i=-12;i<=12;i++){x=360+30*i;y=225+30*i;path(g,[x,0,x,450],i?'#dae5f2':'#849fbf',i?1:2);path(g,[0,y,720,y],i?'#dae5f2':'#849fbf',i?1:2)}
+ }
+}
+function cacheArt(){
+ paintCache={};game.actors.forEach(function(a){a.pics.forEach(function(url){
+  if(paintCache[url])return;
+  var img=new Image();paintCache[url]=img;img.onload=function(){if(open){renderStage();actorIcons()}};img.src=url;
+ })});
+}
+function person(a){
+ return {model:a,x:a.x,y:a.y,d:a.size,dir:a.dir,skin:a.skin,idx:0,visible:true,vy:0,floor:-103,own:0,pen:false,ink:'虹色',line:3,speech:'',until:0,clone:false,dead:false,jobs:[],hits:{}};
+}
+function drawPerson(g,p){
+ g.save();g.translate(360+p.x*1.5,225-p.y*1.5);g.rotate((p.dir-90)*Math.PI/180);
+ drawSkin(g,p.skin,0,0,p.d*1.5,p.model.pics[p.idx]);g.restore();
+}
+function renderStage(){
+ if(!open||!world)return;
+ ctx.drawImage(scene,0,0);ctx.drawImage(trail,0,0);
+ world.people.forEach(function(p){
+  if(!p.visible||p.dead)return;
+  drawPerson(ctx,p);
+  var x=360+p.x*1.5,y=225-p.y*1.5;
+  if(mode==='edit'&&p.model===game.actors[selected]){
+   var r=p.d*.77;ctx.save();ctx.strokeStyle='#16d3c3';ctx.lineWidth=2.6;ctx.setLineDash([7,4]);ctx.strokeRect(x-r,y-r,2*r,2*r);ctx.restore();
+  }
+  if(p.until>world.tick){
+   ctx.font='bold 20px sans-serif';var w=ctx.measureText(p.speech).width+24;
+   x=limit(x,w/2+2,718-w/2);y=limit(y-p.d*.7-16,56,425);
+   ctx.fillStyle='#fff';ctx.fillRect(x-w/2,y-20,w,34);ctx.fillStyle='#26354b';ctx.textAlign='center';ctx.fillText(p.speech,x,y+4);
+  }
+ });
+ world.fx.forEach(function(f){dot(ctx,f.x,f.y,f.life/4,f.c)});
+ if(mode!=='edit'){
+  ctx.fillStyle='#122149ba';ctx.fillRect(12,12,231,37);ctx.fillStyle='white';ctx.textAlign='left';ctx.font='bold 20px sans-serif';
+  ctx.fillText('得点 '+world.vars['得点']+'　 '+(world.tick/30).toFixed(1)+' 秒',23,38,209);
+ }
+ if(world.end){
+  ctx.fillStyle='#101939af';ctx.fillRect(0,0,720,450);ctx.fillStyle='white';ctx.font='bold 43px sans-serif';ctx.textAlign='center';ctx.fillText(world.end,360,216,673);ctx.font='bold 23px sans-serif';ctx.fillText('得点 '+world.vars['得点']+'　・　旗でもう一度',360,267);
+ }
+ var a=world.people[selected]||world.people[0],v=world.vars;
+ board.setAttribute('aria-label','ステージ '+world.tick+'コマ目　得点 '+v['得点']+'　分身 '+(world.people.length-game.actors.length)+' '+world.end);
+ $('gStats').textContent='ライフ '+v['ライフ']+'　A '+v.A+'　B '+v.B;
+ $('gXY').textContent='x '+Math.round(a.x)+'　y '+Math.round(a.y)+'　自分 '+a.own;
+}
+// One simulation step is 1/30 s. Each event gets an independent stack.
+// Broadcasts are queued, so a script sending a signal to itself cannot recurse.
+function initWorld(){
+ scenery(game.scene);trail.getContext('2d').clearRect(0,0,720,450);
+ world={people:game.actors.map(person),tick:0,vars:{'得点':0,'ライフ':3,A:0,B:0},events:[],end:'',fx:[],hot:[],bg:game.scene};
+}
+function value(p,v){
+ if(v==='x'||v==='y')return p[v];
+ if(v==='自分')return p.own;
+ if(v==='秒')return Math.floor(world.tick/30);
+ if(v==='指のx')return Math.round(mouse.x);
+ if(v==='指のy')return Math.round(mouse.y);
+ return world.vars[v]||0;
+}
+function assign(p,v,n){
+ if(!isFinite(n))return;
+ n=limit(n,-999999,999999);
+ if(v==='x'||v==='y')p[v]=n;
+ else if(v==='自分')p.own=n;
+ else if(Object.prototype.hasOwnProperty.call(world.vars,v))world.vars[v]=n;
+}
+function target(p,id,touch){
+ for(var i=0;i<world.people.length;i++){
+  var o=world.people[i];if(o===p||o.model.id!==id||o.dead)continue;
+  if(!touch||o.visible&&p.visible&&Math.pow(p.x-o.x,2)+Math.pow(p.y-o.y,2)<=Math.pow((p.d+o.d)*.39,2))return o;
+ }
+ return null;
+}
+function edge(p,where){
+ var r=p.d*.4;
+ return where==='上'?p.y+r>=150:where==='下'?p.y-r<=-150:where==='左'?p.x-r<=-240:p.x+r>=240;
+}
+function test(p,b){
+ var v=b.v;
+ if(b.op==='ifKey')return !!(keys[v[0]]||pressed[v[0]]);
+ if(b.op==='ifTouch')return target(p,v[0],true);
+ if(b.op==='ifEdge')return edge(p,v[0]);
+ if(b.op==='ifTap')return mouse.down||mouse.tap;
+ var left=value(p,v[0]),right=v[2];
+ return [left>=right,left<=right,left===right,left>right,left<right][fields.cmp.indexOf(v[1])];
+}
+function queue(p,s){
+ if(!s.code.length||p.jobs.some(function(j){return j.s===s}))return;
+ p.jobs.push({s:s,sleep:0,stack:[{list:s.code,i:0,repeat:1}]});
+}
+function signal(p,type,arg){
+ p.model.scripts.forEach(function(s){if(s.when===type&&(!arg||s.arg===arg))queue(p,s)});
+}
+function emit(type,arg){if(world.events.length<120)world.events.push({type:type,arg:arg})}
+function flash(p){
+ for(var i=0;i<13&&world.fx.length<180;i++){
+  var t=Math.random()*6.28,v=2+Math.random()*6;
+  world.fx.push({x:360+p.x*1.5,y:225-p.y*1.5,dx:Math.cos(t)*v,dy:Math.sin(t)*v,life:18,c:['#ffe36a','#ff96b1','#adf7ff'][i%3]});
+ }
+}
+function command(p,b,j){
+ var v=b.v,a=v[0],c=v[1],z=v[2],k=b.op,ox=p.x,oy=p.y,r=p.d*.4,q,t,pen,inner;
+ if(isIf(k)||k==='repeat'){
+  inner=k==='repeat'||test(p,b)?b.yes:b.no;
+  if(inner.length&&(k!=='repeat'||a>=1))j.stack.push({list:inner,i:0,repeat:k==='repeat'?Math.min(999,Math.floor(a)):1});
+  return;
+ }
+ switch(k){
+ case 'walk':t=p.dir*Math.PI/180;p.x+=Math.sin(t)*a;p.y+=Math.cos(t)*a;break;
+ case 'turn':p.dir=(p.dir+a)%360;break;
+ case 'face':p.dir=a;break;
+ case 'dx':p.x+=a;break;
+ case 'dy':p.y+=a;break;
+ case 'xy':p.x=a;p.y=c;break;
+ case 'randx':p.x=rng(a,c);break;
+ case 'randy':p.y=rng(a,c);break;
+ case 'rand':p.x=rng(-206,206);p.y=rng(-114,114);break;
+ case 'control':
+  if(a!=='上下')p.x=limit(p.x+((keys.right||pressed.right?1:0)-(keys.left||pressed.left?1:0))*c,-240+r,240-r);
+  if(a!=='左右')p.y=limit(p.y+((keys.up||pressed.up?1:0)-(keys.down||pressed.down?1:0))*c,-150+r,150-r);
+  break;
+ case 'follow':q=Math.sqrt(Math.pow(mouse.x-p.x,2)+Math.pow(mouse.y-p.y,2))||1;t=Math.min(1,Math.abs(a)/q);p.x+=(mouse.x-p.x)*t;p.y+=(mouse.y-p.y)*t;break;
+ case 'point':q=target(p,a,false);if(q)p.dir=Math.atan2(q.x-p.x,q.y-p.y)*180/Math.PI;break;
+ case 'bounce':
+  if(edge(p,'左')||edge(p,'右')){p.dir=-p.dir;p.x=limit(p.x,-239+r,239-r)}
+  if(edge(p,'上')||edge(p,'下')){p.dir=180-p.dir;p.y=limit(p.y,-149+r,149-r)}
+  break;
+ case 'wrap':if(p.x>240+r)p.x=-240-r;else if(p.x<-240-r)p.x=240+r;
+  if(p.y>150+r)p.y=-150-r;else if(p.y<-150-r)p.y=150+r;break;
+ case 'gravity':p.floor=c;p.vy-=a;p.y+=p.vy;if(p.y<=c){p.y=c;p.vy=0}break;
+ case 'jump':if(p.y<=p.floor+.01&&p.vy<=0)p.vy=a;break;
+ case 'say':p.speech=a;p.until=world.tick+Math.max(1,c*30);break;
+ case 'show':p.visible=true;break;
+ case 'hide':p.visible=false;break;
+ case 'size':p.d=limit(a,6,260);break;
+ case 'grow':p.d=limit(p.d+a,6,260);break;
+ case 'costume':if(p.model.pics.length){p.skin=-1;p.idx=(p.idx+1)%p.model.pics.length}else p.skin=(p.skin+1)%skins.length;break;
+ case 'art':p.skin=a;break;
+ case 'bg':q=fields.scene.indexOf(a);if(q!==world.bg){world.bg=q;scenery(q)}break;
+ case 'spark':flash(p);break;
+ case 'wait':j.sleep=world.tick+Math.max(1,Math.round(a*30));break;
+ case 'clone':
+  if(world.people.length<game.actors.length+24){
+   q=person(p.model);['x','y','dir','d','skin','idx','own','visible','vy','floor','line','ink','pen'].forEach(function(key){q[key]=p[key]});
+   q.clone=true;world.people.push(q);signal(q,'clone');
+  }break;
+ case 'remove':if(p.clone)p.dead=true;break;
+ case 'finish':world.end=a||'おしまい';break;
+ case 'set':assign(p,a,c);break;
+ case 'add':assign(p,a,value(p,a)+c);break;
+ case 'random':assign(p,a,rng(c,z));break;
+ case 'copy':assign(p,a,value(p,c));break;
+ case 'addVar':assign(p,a,value(p,a)+value(p,c));break;
+ case 'send':emit('receive',a);break;
+ case 'down':p.pen=true;break;
+ case 'up':p.pen=false;break;
+ case 'ink':p.ink=a;p.line=limit(c,1,35);break;
+ case 'erase':trail.getContext('2d').clearRect(0,0,720,450);break;
+ }
+ if(p.pen&&(p.x!==ox||p.y!==oy)){
+  pen=trail.getContext('2d');pen.lineCap='round';
+  var color=['hsl('+((world.tick*3)%360)+',96%,68%)','#40d5fa','#ff65aa','#ffdd4d','#47d398','#fff','#1b304c'][fields.color.indexOf(p.ink)];
+  path(pen,[360+ox*1.5,225-oy*1.5,360+p.x*1.5,225-p.y*1.5],color,p.line*1.5);
+ }
+}
+function runJob(p,j){
+ if(j.sleep>world.tick)return true;
+ var budget=80;
+ while(j.stack.length&&budget-->0&&!world.end&&!p.dead){
+  var top=j.stack[j.stack.length-1];
+  if(top.i>=top.list.length){
+   if(--top.repeat>0){top.i=0;return true}
+   j.stack.pop();continue;
+  }
+  var b=top.list[top.i++];
+  if(p.model===game.actors[selected]&&world.hot.length<60)world.hot.push(b);
+  command(p,b,j);
+  if(j.sleep>world.tick)return true;
+ }
+ return j.stack.length>0;
+}
+function tick(){
+ if(world.end)return;
+ var pending=world.events;world.events=[];
+ world.hot=[];
+ var initial=world.people.slice();
+ initial.forEach(function(p){
+  if(world.end)return;
+  pending.forEach(function(e){signal(p,e.type,e.arg)});
+  signal(p,'frame');
+  p.model.scripts.forEach(function(s,i){
+   if(s.when!=='hit')return;
+   var hit=!!target(p,s.arg,true);if(hit&&!p.hits[i])queue(p,s);
+   p.hits[i]=hit;
+  });
+  p.jobs=p.jobs.filter(function(j){return runJob(p,j)});
+ });
+ world.people=world.people.filter(function(p){return !p.dead});
+ world.fx=world.fx.filter(function(f){f.x+=f.dx;f.y+=f.dy;f.dy+=.2;return --f.life>0});
+ pressed={};mouse.tap=false;world.tick++;
+ if(world.end){mode='end';updateButtons()}
+}
+function updateButtons(){
+ $('gPause').disabled=mode!=='play'&&mode!=='pause';
+ $('gPause').textContent=mode==='pause'?'つづき':'一時停止';
+ $('gStep').disabled=mode==='end';
+ $('gGo').textContent=mode==='edit'?'⚑ スタート':'⚑ もう一度';
+ $('gTip').textContent=mode==='pause'?'一時停止中。「1コマ」で進めて、光る命令と数字を観察しよう。':game.tip;
+}
+function renderRun(){
+ renderStage();highlight.forEach(function(pair){pair.el.classList.toggle('run',world.hot.indexOf(pair.obj)>=0)});
+}
+function releaseKeys(){
+ keys={};pressed={};mouse.down=mouse.tap=false;drag=null;
+ var buttons=$('gKeys').children;for(var i=0;i<buttons.length;i++)buttons[i].classList.remove('down');
+}
+function reset(){
+ cancelAnimationFrame(handle);releaseKeys();mode='edit';initWorld();updateButtons();renderRun();
+}
+function begin(){
+ reset();world.people.forEach(function(p){signal(p,'start')});
+}
+function resume(){
+ cancelAnimationFrame(handle);mode='play';updateButtons();
+ var last=performance.now(),debt=0;
+ function loop(now){
+  if(!open||mode!=='play')return;
+  debt+=limit(now-last,0,140);last=now;
+  if(debt>=1000/30){
+   while(debt>=1000/30&&mode==='play'){tick();debt-=1000/30}
+   renderRun();
+  }
+  if(mode==='play')handle=requestAnimationFrame(loop);
+ }
+ handle=requestAnimationFrame(loop);
+}
+function pause(){
+ if(mode!=='play')return;
+ cancelAnimationFrame(handle);mode='pause';releaseKeys();updateButtons();
+}
+$('gGo').onclick=function(){begin();tick();renderRun();if(!world.end)resume()};
+$('gReset').onclick=reset;
+$('gPause').onclick=function(){if(mode==='pause')resume();else pause()};
+$('gStep').onclick=function(){if(mode==='edit')begin();if(mode==='end')return;cancelAnimationFrame(handle);mode='pause';tick();updateButtons();renderRun()};
+$('gBig').onclick=function(){var big=root.classList.toggle('big');this.textContent=big?'編集へ':'拡大';root.querySelector('.gBody').scrollTop=0};
+function setKey(key,on){
+ if(!open||!$('gCover').hidden||!world)return;
+ if(on&&!keys[key]&&(mode==='play'||mode==='pause'))emit('key',key);
+ if(on)pressed[key]=true;keys[key]=on;
+ var b=$('gKeys').querySelector('[data-key="'+key+'"]');if(b)b.classList.toggle('down',on);
+}
+function keyboard(e){
+ if(!open)return;
+ if(moving){if(e.key==='Escape')endDrag();return}
+ if(e.type==='keydown'&&e.key==='Tab'){
+  var box=$('gCover').hidden?root:$('gDialog');
+  var els=Array.prototype.filter.call(box.querySelectorAll('input,select,button'),function(el){return !el.disabled&&el.offsetWidth});
+  if(els.length&&e.shiftKey&&e.target===els[0]){e.preventDefault();els[els.length-1].focus()}
+  if(els.length&&!e.shiftKey&&e.target===els[els.length-1]){e.preventDefault();els[0].focus()}
+ }
+ if(e.key==='Escape'||e.keyCode===27){
+  if(e.type==='keydown'){if(!$('gCover').hidden)closeDialog();else if(root.classList.contains('big'))$('gBig').click();else if(mode!=='edit')reset();else exitGame()}
+  e.stopImmediatePropagation();return;
+ }
+ if(!$('gCover').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ var key={37:'left',38:'up',39:'right',40:'down',32:'space',65:'space'}[e.keyCode];
+ if(!key)return;
+ e.preventDefault();setKey(key,e.type==='keydown');
+}
+document.addEventListener('keydown',keyboard,true);document.addEventListener('keyup',keyboard,true);
+window.addEventListener('blur',function(){if(open){pause();releaseKeys()}});
+document.addEventListener('visibilitychange',function(){if(open&&document.hidden){pause();releaseKeys()}});
+function bindPad(b){
+ var key=b.getAttribute('data-key');
+ function down(e){e.preventDefault();setKey(key,true)}
+ function up(e){e.preventDefault();setKey(key,false)}
+ b.addEventListener('touchstart',down,{passive:false});b.addEventListener('touchend',up);b.addEventListener('touchcancel',up);
+ b.onmousedown=down;b.onmouseup=b.onmouseleave=up;
+}
+Array.prototype.forEach.call($('gKeys').children,bindPad);
+function pointAt(e){var r=board.getBoundingClientRect();mouse.x=limit((e.clientX-r.left)*480/r.width-240,-240,240);mouse.y=limit(150-(e.clientY-r.top)*300/r.height,-150,150)}
+function pointer(e){
+ var down=e.type==='touchstart'||e.type==='mousedown',move=e.type==='touchmove'||e.type==='mousemove',p,i;
+ if(!open||!$('gCover').hidden||(!down&&!mouse.down))return;
+ if(e.cancelable)e.preventDefault();
+ var pos=e.changedTouches?e.changedTouches[0]:e;if(pos)pointAt(pos);
+ if(down){
+  mouse.down=mouse.tap=true;
+  if(mode==='play'||mode==='pause')emit('stage');
+  for(i=world.people.length-1;i>=0;i--){
+   p=world.people[i];if(!p.visible||Math.abs(mouse.x-p.x)>p.d*.5||Math.abs(mouse.y-p.y)>p.d*.5)continue;
+   if(mode==='edit'){
+    selected=i;drag={x:mouse.x-p.x,y:mouse.y-p.y,changed:false};showEditor();renderStage();
+   }else if(mode!=='end')signal(p,'tap');
+   break;
+  }
+ }else if(move&&drag){
+  if(!drag.changed){remember();drag.changed=true}
+  p=world.people[selected];p.model.x=p.x=Math.round(limit(mouse.x-drag.x,-240,240));p.model.y=p.y=Math.round(limit(mouse.y-drag.y,-150,150));renderStage();
+ }else if(!move){
+  if(drag&&drag.changed)saveGame();
+  drag=null;mouse.down=false;
+ }
+}
+['touchstart','touchmove','touchend','touchcancel','mousedown'].forEach(function(type){board.addEventListener(type,pointer,{passive:false})});
+window.addEventListener('mousemove',pointer);window.addEventListener('mouseup',pointer);
+// The editor builds the controls from the same block definitions the simulator uses.
+function el(tag,parent,text,css){
+ var node=document.createElement(tag);if(css)node.className=css;if(text!==undefined)node.textContent=text;
+ parent.appendChild(node);return node;
+}
+function button(parent,label,fn,css){var b=el('button',parent,label,css);b.type='button';b.onclick=fn;return b}
+function heading(s){el('h3',form,s)}
+function explain(s){el('p',form,s)}
+function dialog(title){
+ pause();releaseKeys();focusBack=document.activeElement;
+ $('gHeading').textContent=title;form.textContent='';$('gCover').hidden=false;$('gDialog').scrollTop=0;$('gClose').focus();
+}
+function closeDialog(){$('gCover').hidden=true;if(focusBack&&root.contains(focusBack))focusBack.focus()}
+$('gClose').onclick=closeDialog;
+$('gCover').onclick=function(e){if(e.target===this)closeDialog()};
+function remember(){
+ historyG.push({str:JSON.stringify(game),sel:selected});
+ var total=0;
+ for(var i=historyG.length-1;i>=0;i--){
+  total+=historyG[i].str.length;
+  if(i<historyG.length-20||(total>4500000&&i<historyG.length-1)){historyG.splice(0,i+1);break}
+ }
+ future=[];undoUI();
+}
+function undoUI(){$('gUndo').disabled=!historyG.length;$('gRedo').disabled=!future.length}
+function changedGame(keep){
+ if(!$('gCover').hidden)closeDialog();
+ saveGame();reset();showEditor(keep);undoUI();
+}
+function change(fn){remember();fn();changedGame(true)}
+function travelG(stack,to){
+ if(!stack.length)return;
+ to.push({str:JSON.stringify(game),sel:selected});var state=stack.pop();game=JSON.parse(state.str);selected=state.sel;
+ cacheArt();changedGame(true);
+}
+$('gUndo').onclick=function(){travelG(historyG,future)};
+$('gRedo').onclick=function(){travelG(future,historyG)};
+$('gTitle').onchange=function(){var text=this.value.trim().slice(0,28);change(function(){game.title=text||'わたしのゲーム'})};
+$('gScene').onchange=function(){var n=this.selectedIndex;change(function(){game.scene=n})};
+function activeActor(){return game.actors[selected]}
+function actorIcons(){
+ var panel=$('gActors'),scroll=panel.scrollLeft;panel.textContent='';
+ game.actors.forEach(function(a,i){
+  var b=button(panel,'',function(){selected=i;showEditor();renderRun()},i===selected?'sel':'');
+  var c=el('canvas',b);c.width=c.height=96;drawSkin(c.getContext('2d'),a.skin,48,48,94,a.pics[0]);
+  el('span',b,a.name);b.title=a.name;
+ });
+ panel.scrollLeft=scroll;
+}
+function asInput(parent,v,type,label,onchange){
+ var inp=el('input',parent);inp.type=type;inp.value=v;inp.setAttribute('aria-label',label);
+ if(type==='number'){inp.step='any';inp.min=-9999;inp.max=9999}else inp.maxLength=24;
+ inp.onchange=function(){
+  if(type==='number'&&(inp.value===''||!isFinite(+inp.value))){inp.value=v;return}
+  var next=type==='number'?limit(+inp.value,-9999,9999):inp.value;
+  if(next!==v)onchange(next);
+ };
+ return inp;
+}
+function menu(parent,pairs,value,label,fn){
+ var s=el('select',parent);s.setAttribute('aria-label',label);
+ pairs.forEach(function(pair){option(s,pair[0],pair[1])});
+ s.value=String(value);
+ if(s.selectedIndex<0){option(s,value,'未指定');s.value=String(value);s.options[s.selectedIndex].disabled=true}
+ s.onchange=function(){fn(pairs[s.selectedIndex][0])};return s;
+}
+function choices(type,write){
+ if(type==='target')return game.actors.map(function(a){return [a.id,a.name]});
+ if(type==='skin')return skins.map(function(name,i){return [i,name]});
+ if(type==='ev')return Object.keys(events).map(function(name){return [name,events[name]]});
+ return fields[type].filter(function(v){return !write||['指のx','指のy','秒'].indexOf(v)<0}).map(function(v){return [v,type==='key'?keyLabels[v]:v]});
+}
+function defaultArg(type){
+ var pairs=choices(type);
+ if(type==='target'&&pairs.length>1)return pairs[(selected+1)%pairs.length][0];
+ return pairs[0][0];
+}
+function argType(ev){return {hit:'target',key:'key',receive:'msg'}[ev]}
+function more(parent,list,i,isScript,depth){
+ var m=button(parent,'⋯',function(){
+  dialog(isScript?'イベントの編集':'命令の編集');
+  function move(j){change(function(){list.splice(j,0,list.splice(i,1)[0])})}
+  button(form,'↑ 上へ',function(){move(i-1)}).disabled=i===0;
+  button(form,'↓ 下へ',function(){move(i+1)}).disabled=i===list.length-1;
+  button(form,'コピー',function(){change(function(){list.splice(i+1,0,clone(list[i]))})}).disabled=list.length>=(isScript?16:48);
+  if(!isScript){
+   button(form,'前に挿入',function(){palette(list,i,depth)}).disabled=list.length>=48;
+   button(form,'後に挿入',function(){palette(list,i+1,depth)}).disabled=list.length>=48;
+  }
+  button(form,'削除',function(){change(function(){list.splice(i,1)})},'danger');
+  explain('「↶ 戻す」で編集を取り消せるよ。');
+ });
+ m.className='more';m.setAttribute('aria-label',(i+1)+'番の'+(isScript?'イベント':'命令')+'を編集');
+}
+function palette(list,index,depth){
+ dialog('命令を選ぶ');
+ var cats=el('div',form,undefined,'gLine'),opts=el('div',form);
+ function chooseGroup(group){
+  opts.textContent='';
+  el('p',opts,{motion:'中心は x 0、y 0。右がプラス、上がプラス。向きは上が0度、右が90度。',look:'「次のコスチューム」で手描きのコマも切り替えられるよ。',logic:'「もし」と「くり返す」の中にも命令を追加できるよ。',data:'得点・ライフ・A・Bはみんなで共有。「自分」は分身ごとに別の数だよ。',pen:'ペンを下ろしてからキャラを動かすと、通った道に線が残るよ。'}[group]);
+  Object.keys(ops).forEach(function(id){
+   var spec=ops[id];if(spec.group!==group)return;
+   var x=0,b=block(id);
+   spec.types.forEach(function(type,k){if(type==='target')b.v[k]=defaultArg(type)});
+   var label=spec.text.replace(/%/g,function(){var k=x++,type=spec.types[k],v=b.v[k];if(type==='target')v=game.actors.filter(function(a){return a.id===v})[0].name;
+    return '［'+(type==='key'?keyLabels[v]:type==='skin'?skins[v]:v)+'］'});
+   var add=button(opts,label,function(){
+    change(function(){list.splice(index,0,b)});
+    var h=highlight.filter(function(pair){return pair.obj===b})[0];
+    if(h){var rect=h.el.getBoundingClientRect(),area=$('gCode').getBoundingClientRect();if(rect.bottom>area.bottom||rect.top<area.top)$('gCode').scrollTop+=rect.top-area.top-35}
+   },group);
+   add.setAttribute('data-op',id);
+   if(depth>=5&&(isIf(id)||id==='repeat'))add.disabled=true;
+  });
+ }
+ Object.keys(headings).forEach(function(g){var b=button(cats,headings[g],function(){chooseGroup(g)},g);b.setAttribute('data-group',g)});
+ chooseGroup('motion');
+}
+// Each command and each end-of-list button is an insertion point.
+// Move the subtree as a unit and forbid moving a parent into its own child.
+var moving=null,dropSites=[];
+function depthOf(b){
+ if(b.op!=='repeat'&&!isIf(b.op))return 0;
+ var max=0;b.yes.concat(b.no).forEach(function(child){max=Math.max(max,depthOf(child))});
+ return max+1;
+}
+function grip(row,b,list,index){
+ var h=el('span',row,'⠿','gGrip');h.title='つかんで動かす';
+ row.insertBefore(h,row.firstChild);
+ function startDrag(e){
+  if(moving||e.button>0)return;
+  e.preventDefault();pause();
+  var ghost=el('div',root,ops[b.op].text.replace(/%/g,'…'),'gFloat');
+  moving={row:row,block:b,list:list,index:index,ghost:ghost,depth:depthOf(b),over:null};
+  row.classList.add('gHeld');moveDrag(e);
+ }
+ h.addEventListener('mousedown',startDrag);h.addEventListener('touchstart',startDrag,{passive:false});
+}
+function moveDrag(e){
+ if(!moving)return;
+ if(e.cancelable)e.preventDefault();
+ var pos=e.touches?e.touches[0]:e,m=moving;
+ if(!pos)return;
+ var wrap=$('gCode'),box=wrap.getBoundingClientRect(),x=pos.clientX,y=pos.clientY;
+ m.ghost.style.left=limit(x+12,5,Math.max(5,window.innerWidth-188))+'px';
+ m.ghost.style.top=limit(y-44,4,window.innerHeight-43)+'px';
+ if(m.over)m.over.el.classList.remove('gDrop');m.over=null;
+ if(x<box.left-10||x>box.right+10||y<box.top-14||y>box.bottom+14)return;
+ if(y<box.top+24)wrap.scrollTop-=13;
+ if(y>box.bottom-24)wrap.scrollTop+=13;
+ var best=44;
+ dropSites.forEach(function(site){
+  if(site.depth+m.depth>5||site.list!==m.list&&site.list.length>=48)return;
+  var parent=m.row.nextElementSibling;
+  if(parent&&parent.classList.contains('gNest')&&parent.contains(site.el))return;
+  var rect=site.el.getBoundingClientRect(),distance=Math.abs(rect.top-y);
+  if(rect.bottom<box.top||rect.top>box.bottom)return;
+  if(distance<best){best=distance;m.over=site}
+ });
+ if(m.over)m.over.el.classList.add('gDrop');
+}
+function endDrag(e){
+ if(!moving)return;
+ var m=moving,d=m.over;moving=null;
+ m.row.classList.remove('gHeld');m.ghost.remove();
+ if(!d)return;
+ d.el.classList.remove('gDrop');
+ if(!e||e.type==='touchcancel'||d.list===m.list&&(d.index===m.index||d.index===m.index+1))return;
+ change(function(){
+  m.list.splice(m.index,1);
+  d.list.splice(d.index-(d.list===m.list&&d.index>m.index?1:0),0,m.block);
+ });
+}
+window.addEventListener('mousemove',moveDrag);
+window.addEventListener('touchmove',moveDrag,{passive:false});
+['mouseup','touchend','touchcancel'].forEach(function(type){window.addEventListener(type,endDrag)});
+window.addEventListener('blur',function(){endDrag()});
+
+function rows(parent,list,depth){
+ list.forEach(function(b,i){
+  var spec=ops[b.op],row=el('div',parent,undefined,'gRow '+spec.group),inside=el('div',row);
+  row.setAttribute('data-command',b.op);highlight.push({el:row,obj:b});
+  spec.text.split('%').forEach(function(part,k){
+   if(k){
+    var j=k-1,t=spec.types[j]||'n',v=b.v[j],label=spec.text.replace(/%/g,'')+' '+k;
+    var edit=function(n){remember();b.v[j]=n;saveGame();reset();undoUI()};
+    if(t==='n'||t==='text')asInput(inside,v,t==='n'?'number':'text',label,edit);
+    else menu(inside,choices(t,t==='var'&&j===0&&b.op!=='if'),v,label,edit);
+   }
+   inside.appendChild(document.createTextNode(part));
+  });
+  grip(row,b,list,i);dropSites.push({el:row,list:list,index:i,depth:depth});
+  more(row,list,i,false,depth);
+  if(isIf(b.op)||b.op==='repeat'){
+   var nest=el('div',parent,undefined,'gNest');rows(nest,b.yes,depth+1);
+   if(isIf(b.op)){
+    if(b.no.length){el('small',nest,'でなければ');rows(nest,b.no,depth+1)}
+    else button(nest,'＋ でなければ',function(){palette(b.no,0,depth+1)},'gPlus');
+   }
+  }
+ });
+ var add=button(parent,'＋ 命令',function(){palette(list,list.length,depth)},'gPlus');add.disabled=list.length>=48;
+ dropSites.push({el:add,list:list,index:list.length,depth:depth});
+}
+function showEditor(keep){
+ var a=activeActor(),wrap=$('gCode'),scroll=keep?wrap.scrollTop:0;highlight=[];endDrag();dropSites=[];wrap.textContent='';
+ $('gTitle').value=game.title;$('gScene').selectedIndex=game.scene;
+ $('gWhose').textContent=a.name+' のブロック';$('gNew').disabled=a.scripts.length>=16;
+ actorIcons();
+ a.scripts.forEach(function(s,i){
+  var group=el('div',wrap,undefined,'gScript'),row=el('div',group,undefined,'gRow ev'),part=el('div',row);
+  menu(part,choices('ev'),s.when,'きっかけ',function(ev){change(function(){s.when=ev;s.arg=argType(ev)?defaultArg(argType(ev)):''})});
+  if(argType(s.when))menu(part,choices(argType(s.when)),s.arg,'イベントの条件',function(v){change(function(){s.arg=v})});
+  more(row,a.scripts,i,true,0);rows(group,s.code,0);
+ });
+ if(!a.scripts.length)el('p',wrap,'「＋ イベント」で、いつ動くか決めよう。');
+ wrap.scrollTop=scroll;
+}
+$('gNew').onclick=function(){
+ dialog('いつ動かす？');
+ Object.keys(events).forEach(function(ev){
+  var btn=button(form,events[ev],function(){
+   change(function(){activeActor().scripts.push(script(ev,[],argType(ev)?defaultArg(argType(ev)):''))});
+   $('gCode').scrollTop=$('gCode').scrollHeight;
+  },'logic');btn.setAttribute('data-event',ev);
+ });
+ explain('同じキャラに、いくつものきっかけを作れるよ。「ずっと」は前の処理が終わると次のコマでまた動くよ。');
+};
+// Trim the union of all costume bounds to retain the spacing between drawings.
+function pictures(many){
+ var src=many?frames.slice(0,12):[frames[at]],x0=W,y0=H,x1=-1,y1=-1;
+ src.forEach(function(c){
+  var data=c.getContext('2d').getImageData(0,0,W,H).data;
+  for(var i=3;i<data.length;i+=4)if(data[i]){
+   var n=(i-3)/4,x=n%W,y=Math.floor(n/W);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);
+  }
+ });
+ if(x1<0)return [];
+ var d=Math.max(x1-x0+1,y1-y0+1),buf=document.createElement('canvas');buf.width=buf.height=120;
+ var g=buf.getContext('2d'),scale=118/d,pics=src.map(function(c){
+  g.clearRect(0,0,120,120);g.drawImage(c,60-(x0+x1+1)*scale/2,60-(y0+y1+1)*scale/2,W*scale,H*scale);
+  return buf.toDataURL('image/png');
+ });
+ buf.width=0;return pics;
+}
+function nextId(){var id=game.next||1;game.actors.forEach(function(a){id=Math.max(id,a.id+1)});game.next=id+1;return id}
+function pickLook(add){
+ dialog(add?'キャラを追加':'キャラの絵を替える');
+ function use(skin,pics,name){
+  if(skin===-1&&!pics.length){alert('まだ白紙だよ。「まんがへ」で絵を描いてから試そう。');return}
+  change(function(){
+   if(add){
+    var id=nextId(),scripts=[script('frame',[block('control')])];
+    game.actors.push(actor(id,name+id,skin,0,0,66,scripts));selected=game.actors.length-1;
+   }
+   activeActor().skin=skin;activeActor().pics=pics;
+   if(pics.length>1&&!activeActor().scripts.some(function(s){return s.code.some(function(b){return b.op==='costume'})})&&activeActor().scripts.length<16)
+    activeActor().scripts.push(script('frame',[block('wait',[.13]),block('costume')]));
+   cacheArt();
+  });
+  if(add)$('gActors').scrollLeft=$('gActors').scrollWidth;
+ }
+ button(form,'今のコマを使う',function(){use(-1,pictures(false),'手描き')},'gPrimary').id='gCurrent';
+ button(form,'連続コマを使う',function(){use(-1,pictures(true),'アニメ')},'gPrimary').id='gFrames';
+ explain('描いた絵の透明な余白を取り除くよ。連続コマは先頭から最大12枚を取り込み、順に切り替えるよ。');
+ heading('スタンプから選ぶ');
+ var list=el('div',form,undefined,'gLine');
+ skins.forEach(function(name,i){
+  var b=button(list,'',function(){use(i,[],name)},'gCard'),c=el('canvas',b);
+  c.width=c.height=110;drawSkin(c.getContext('2d'),i,55,55,106);el('span',b,name);
+ });
+}
+$('gAdd').onclick=function(){if(game.actors.length<8)pickLook(true);else alert('キャラは8人までだよ。分身は別に24人まで作れるよ。')};
+$('gLook').onclick=function(){pickLook(false)};
+$('gEdit').onclick=function(){
+ var a=activeActor();dialog('キャラの設定');
+ var row=el('div',form,undefined,'gDlgRow'),inputs={};
+ ['name','x','y','size','dir'].forEach(function(k,i){
+  var label=['名前','x','y','大きさ','向き'][i],lab=el('label',row,label);
+  inputs[k]=asInput(lab,a[k],i?'number':'text',label,function(){});
+ });
+ explain('中心は x 0、y 0。左右は −240〜240、上下は −150〜150。ステージでキャラをつかんで移動もできるよ。');
+ button(form,'決定',function(){change(function(){
+  a.name=inputs.name.value.trim().slice(0,16)||'キャラ';a.x=limit(+inputs.x.value,-240,240);a.y=limit(+inputs.y.value,-150,150);
+  a.size=limit(+inputs.size.value,6,260);a.dir=(+inputs.dir.value||0)%360;
+ })},'gPrimary');
+ button(form,'丸ごとコピー',function(){change(function(){var other=clone(a);other.id=nextId();other.name=a.name.slice(0,12)+' '+other.id;other.x=limit(a.x+28,-220,220);game.actors.push(other);selected=game.actors.length-1})}).disabled=game.actors.length>=8;
+ button(form,'キャラを削除',function(){
+  if(!confirm('このキャラと、持っているブロックを消しますか？'))return;
+  change(function(){game.actors.splice(selected,1);selected=0});
+ },'danger').disabled=game.actors.length===1;
+};
+// Only data is loaded. A saved project cannot supply functions, URLs or markup.
+function validate(g){
+ var count=0,bytes=0;
+ function check(ok){if(!ok)throw Error('Invalid game')}
+ function num(x){return typeof x==='number'&&isFinite(x)&&Math.abs(x)<=9999}
+ function text(x,n){return typeof x==='string'&&x.length<=n}
+ function known(map,id){return typeof id==='string'&&Object.prototype.hasOwnProperty.call(map,id)}
+ function validArg(type,v){
+  if(type==='target')return num(v)&&v%1===0&&v>0;
+  if(type==='skin')return num(v)&&v%1===0&&v>=0&&v<skins.length;
+  if(type==='text')return text(v,24);
+  if(type==='n'||!type)return num(v);
+  return fields[type].indexOf(v)>=0;
+ }
+ function commands(list,depth){
+  check(Array.isArray(list)&&list.length<=48&&(!list.length||depth<=5));
+  list.forEach(function(b){
+   check(++count<=2048&&known(ops,b.op));var spec=ops[b.op];check(Array.isArray(b.v)&&b.v.length===spec.values.length);
+   b.v.forEach(function(v,i){check(validArg(spec.types[i],v))});
+   commands(b.yes,depth+1);commands(b.no,depth+1);
+  });
+ }
+ check(!g.next||num(g.next)&&g.next%1===0&&g.next>0);
+ check(text(g.title,28)&&text(g.tip,240)&&num(g.scene)&&g.scene%1===0&&g.scene>=0&&g.scene<=4);
+ check(Array.isArray(g.actors)&&g.actors.length>=1&&g.actors.length<=8);
+ var ids=[];
+ g.actors.forEach(function(a){
+  check(validArg('target',a.id)&&ids.indexOf(a.id)<0&&text(a.name,16)&&num(a.x)&&num(a.y)&&num(a.dir)&&num(a.size)&&a.size>=6&&a.size<=260);
+  ids.push(a.id);check(Array.isArray(a.pics)&&a.pics.length<=12&&(validArg('skin',a.skin)||(a.skin===-1&&a.pics.length>0)));
+  a.pics.forEach(function(url){
+   check(text(url,100000)&&url.indexOf('data:image/png;base64,iVBORw0KGgo')===0);
+   var raw=atob(url.slice(22,54));check(raw.slice(12,16)==='IHDR'&&raw.slice(16,24)==='\x00\x00\x00x\x00\x00\x00x');
+   bytes+=url.length;check(bytes<=4000000);
+  });
+  check(Array.isArray(a.scripts)&&a.scripts.length<=16);
+  a.scripts.forEach(function(s){check(known(events,s.when)&&(!argType(s.when)||validArg(argType(s.when),s.arg)));commands(s.code,0)});
+ });
+ return g;
+}
+function readSlot(id){return validate(JSON.parse(localStorage.getItem(prefix+'book-'+id)))}
+function saveGame(){
+ var saved=$('gSaved');dirtyG=true;
+ try{
+  var serialized=JSON.stringify(validate(game));
+  localStorage.setItem(prefix+'book-'+slot,serialized);localStorage.setItem(prefix+'last',slot);
+  dirtyG=false;saved.className='';saved.textContent='この端末に保存済み';
+ }catch(e){saved.className='bad';saved.textContent='未保存・作品からファイル保存を'}
+}
+function loadGame(data,id){
+ game=data;slot=id||String(Date.now())+'-'+rng(1000,9999);selected=0;historyG=[];future=[];
+ cacheArt();changedGame(false);$('gActors').scrollLeft=0;
+}
+function switchGame(data,id){
+ if(dirtyG&&!confirm('今のゲームは保存できていません。切り替えると編集が失われます。続けますか？'))return;
+ loadGame(data,id);
+}
+function backup(){
+ var blob=new Blob([JSON.stringify({format:'ParaGame',version:1,game:game})],{type:'application/json'});
+ var link=document.createElement('a'),url=URL.createObjectURL(blob);
+ link.href=url;link.download=(game.title.replace(/[\\/:*?"<>|]/g,'_')||'ゲーム')+'.paragame';
+ document.body.appendChild(link);link.click();link.remove();setTimeout(function(){URL.revokeObjectURL(url)},30000);
+}
+function books(){
+ dialog('作品・見本');
+ heading('見本から新しく作る');
+ ['星のかけらを集めよう','おさかな分身ショー','虹色の花を描く','雲を飛びこえろ','＋ 自由に作る'].forEach(function(name,i){
+  var b=button(form,name,function(){switchGame(demoGame(i))},i===4?'gPrimary':'motion');b.setAttribute('data-sample',i);
+ });
+ explain('どれを開いても新しい作品ができるよ。今のゲームは下の作品一覧から開けるよ。');
+ heading('この端末のゲーム');
+ button(form,'今のゲームを複製',function(){var data=clone(game);data.title=data.title.slice(0,22)+' のコピー';switchGame(data)});
+ var ids=[];
+ try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key&&key.indexOf(prefix+'book-')===0)ids.push(key.slice((prefix+'book-').length))}}catch(err){}
+ ids.sort().reverse().forEach(function(id){
+  var data;try{data=readSlot(id)}catch(e){return}
+  var row=el('div',form,undefined,'gLibrary');
+  button(row,(id===slot?'● ':'')+data.title+'　('+data.actors.length+'キャラ)',function(){if(id===slot)closeDialog();else switchGame(readSlot(id),id)});
+  button(row,'削除',function(){if(confirm('「'+data.title+'」をこの端末から削除しますか？ この操作は元に戻せません。')){localStorage.removeItem(prefix+'book-'+id);if(dirtyG)saveGame();books()}},'danger').disabled=id===slot;
+ });
+ heading('ファイルで持ち出す');
+ if('download' in document.createElement('a'))button(form,'ゲームをファイル保存',backup).id='gExport';
+ else explain('このブラウザーではゲームのファイル保存を利用できません。');
+ var file=el('input',form);file.type='file';file.id='gImport';file.style.display='none';
+ button(form,'ファイルから開く',function(){file.click()});
+ file.onchange=function(){
+  var f=file.files[0];if(!f)return;
+  function failed(){alert('ゲームを開けませんでした。保存した .paragame ファイルを選んでね。')}
+  if(f.size>5500000){failed();return}
+  var reader=new FileReader();reader.onload=function(){
+   try{
+    var obj=JSON.parse(reader.result);if(obj.format!=='ParaGame'||obj.version!==1)throw Error();
+    var project=validate(obj.game);if(open&&form.contains(file)&&!$('gCover').hidden)switchGame(project);
+   }catch(err){failed()}
+  };
+  reader.onerror=failed;reader.readAsText(f);file.value='';
+ };
+ explain('まんがとは別に、このブラウザーに自動保存。サイトデータを消すと作品も消えるので、大切なゲームは対応端末で .paragame に残そう。');
+}
+$('gBooks').onclick=books;
+$('gHelp').onclick=function(){
+ dialog('ゲームを改造しよう');
+ heading('1　旗で遊ぶ → 1コマで調べる');
+ explain('「スタート」で最初から。画面の矢印かキーボードで移動、AはスペースキーでもOK。「1コマ」は1/30秒。選んだキャラがその瞬間に使った命令が光るよ。赤い「戻す」で最初の位置に戻るよ。');
+ heading('2　絵を自分のキャラに');
+ explain('「まんがへ」で描いてからゲーム工房に戻ろう。キャラを選んで「絵を替える」で、自分の絵に同じプログラムをつけられるよ。連続コマは先頭12枚まで。止めているときは、キャラを指で動かして開始位置も決められるよ。');
+ heading('3　きっかけと命令をつなぐ');
+ explain('「＋ イベント」でいつ動くか、「＋ 命令」で何をするかを決めよう。「もし」の内側に命令を足すと条件を満たしたときだけ動くよ。左のつまみをドラッグし、緑の線で離すと別のイベントにも移動。⋯ で途中への挿入・移動・コピー・削除。編集すると実行中のゲームは最初の状態に戻るよ。');
+ heading('4　合図、分身、変数を使う');
+ explain('「合図 赤 を送る」と、次のコマでみんなの「合図を受けたとき 赤」が動くよ。「分身」は同じ命令を持つ仲間。得点・ライフ・A・Bは共有し、「自分」は1人ずつ違う数を持てるよ。作れるのは8キャラと同時に24分身まで。');
+ heading('改造に挑戦');
+ explain('星あつめの「ほし」を選び、落ちる速さを −5 から −9 へ。次は得点を2倍に。魚の分身は7匹から何匹に変える？ 虹の花は、角度を変えると何回で元の向きに戻るかな？');
+};
+function exitGame(){
+ endDrag();
+ if(dirtyG&&!confirm('今のゲームは未保存です。まんがに戻りますか？'))return;
+ open=false;cancelAnimationFrame(handle);releaseKeys();world=null;root.hidden=true;root.classList.remove('big');$('gBig').textContent='拡大';
+ document.body.classList.remove('gameOpen');popupKey='';$('gameBtn').focus();
+}
+$('gBack').onclick=exitGame;
+$('gameBtn').onclick=function(){
+ if(blockModal()||open)return;
+ stop();open=true;popupKey='game';root.hidden=false;document.body.classList.add('gameOpen');
+ if(!game){
+  try{slot=localStorage.getItem(prefix+'last');game=readSlot(slot)}catch(err){game=null}
+  if(!game){game=demoGame(0);slot=String(Date.now())+'-'+rng(1000,9999)}
+  cacheArt();saveGame();
+ }
+ reset();showEditor();undoUI();$('gGo').focus();
+};
+})();
+
 
 async function start(){
   lock(true);
