@@ -1,0 +1,8 @@
+*.para
+*.gif
+!docs/jump.gif
+__pycache__/
+.pytest_cache/
+.venv/
+.DS_Store
+Thumbs.db

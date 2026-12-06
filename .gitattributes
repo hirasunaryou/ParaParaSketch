@@ -1,0 +1,7 @@
+*.bat text eol=crlf
+*.gif binary
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore
+/docs export-ignore
+/tests export-ignore
