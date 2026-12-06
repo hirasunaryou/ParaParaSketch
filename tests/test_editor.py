@@ -138,6 +138,34 @@ def test_editor():
         for w,h in [(1366,768),(1280,620),(1024,720),(1536,900)]:
             a.set_viewport_size({'width':w,'height':h});a.wait_for_timeout(150)
             assert js("['aside','header','.controls','.bar','#viewport'].every(s=>{const el=document.querySelector(s);return el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1})")
+        click('#historyBtn')
+        assert a.locator('.logCard').count()==3
+        click('#dismiss')
+        click('#stampBtn')
+        assert a.locator('#stampShelf button').count()==12
+        click('[data-stamp="7"]')
+        drag(480,300,580,300)
+        assert pixel(480,300)[3]==255
+        click('#undo')
+        click('#blocksBtn');click('#example')
+        a.select_option('#tempo','60')
+        click('#restAdd');click('#applyProgram')
+        assert js('sequence(plan,frames.length).length')==13
+        with Image.open(download('gif','.gif')) as im:
+            assert im.n_frames==13 and 'loop' not in im.info
+            assert im.info['duration']==20
+            im.seek(12)
+            assert im.info['duration']==500
+        data=download('save','.para')
+        stored=json.loads(data.read_text(encoding='utf-8'))
+        assert stored['appVersion']=='1.2.0' and stored['fps']==60 and len(stored['frames'])==3
+        click('#new')
+        assert js('!plan.on')
+        a.set_input_files('#file',data)
+        wait("frames.length===3 && plan.on && getRate()===60")
+        assert js('plan.rows[0].times===3 && plan.rows[2].kind==="wait"')
+        click('#play');wait('!playing')
+        assert js('at===2')
         print('Drawing, movement, history, save, restore, clean GIF, layout OK')
         assert not errors,errors
         browser.close()

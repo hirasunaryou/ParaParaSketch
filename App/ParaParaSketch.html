@@ -350,6 +350,96 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
  aside h2{margin-bottom:4px}
  .touch #tools button{height:33px}
 }
+#popup[hidden],#popup [hidden]{display:none!important}
+#popup{position:fixed;z-index:300;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;background:rgba(23,43,65,.42);padding:10px;color:#23364e;font:600 14px/1.55 "Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;text-align:left}
+#win{width:810px;max-width:100%;max-height:96%;background:white;padding:0 21px 16px;overflow:auto;outline:none;border-radius:20px;box-shadow:0 16px 65px #0b203239;-webkit-overflow-scrolling:touch}
+#win.mini{width:544px}
+#popup button,#popup select{font:inherit;line-height:1.15;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:34px;height:auto;border-radius:9px;border:1px solid #cfdae5;background:#fff;color:#273a54;margin:0;padding:6px 10px;white-space:nowrap}
+#popup button:hover{background:#f0f5ff}
+#popup button:disabled{opacity:.32;cursor:default}
+#popup button:focus,#popup select:focus{outline:2px solid #2a8bcd;outline-offset:1px}
+#popup select{padding:4px 6px;font-size:16px}
+#popup label{display:inline-flex;align-items:center;margin:3px 0;white-space:nowrap}
+#popup input{width:18px;height:18px;margin:0 6px 0 0;accent-color:#118979}
+#popup .winTop,.pPrefs,.lineUp,.trybar,#adders,.winFoot,.brick,.lab{display:flex;align-items:center;justify-content:space-between}
+#popup .winTop{position:sticky;top:0;z-index:2;background:white;padding:14px 0 10px}
+#popup h2{margin:0;font-size:20px;letter-spacing:.01em}
+#popup #dismiss{font:500 24px/1 sans-serif;color:#5d6981;border:0;background:#edf2f6;width:35px;height:35px;border-radius:50%}
+#popup p{margin:0 0 10px;font-size:14px}
+#popup small,#skipInfo,#sampleText,#totalTime{font-size:12px;color:#576d83;line-height:1.6;font-weight:500;display:block}
+.pPrefs{flex-wrap:wrap;padding:8px 14px;background:#eef5fa;border-radius:12px}
+#popup .pPrefs select{margin:0 4px}
+.lab{align-items:flex-start;margin:14px 0}
+.stack{width:62%;padding-right:16px}
+.peek{width:38%;border-radius:14px;background:#eef7f7;padding:12px;text-align:center;position:sticky;top:64px}
+#monitor{width:100%;height:auto;display:block;border-radius:9px;border:1px solid #d8e7e8;background:white}
+#watchText{margin:8px 0;color:#155d64;min-height:22px}
+#popup #example{color:#6042a3;background:#f3efff;border-color:#ded3ff;font-size:13px}
+#sampleText{margin:4px 0 10px}
+#rows{counter-reset:row}
+.brick{border-radius:12px;background:#e8f1ff;color:#215589;border:1px solid #c5daf5;padding:7px 6px 7px 10px;margin:0 0 6px;position:relative}
+.brick.all{background:#e2f7ed;color:#17694d;border-color:#b3e4ce}
+.brick.wait{background:#fff2d9;color:#854a0f;border-color:#ffdaa1}
+.brick:before{content:'';position:absolute;left:23px;bottom:-6px;height:6px;width:24px;border-radius:0 0 6px 6px;background:inherit;border:inherit;border-top:0;z-index:1}
+.brick.live{box-shadow:inset 0 0 0 2px #087c78}
+#rows.off{opacity:.57}
+#popup .brick select{margin:2px;min-width:45px;padding:3px;font-size:15px}
+#popup .brick button{min-height:33px;min-width:30px;background:transparent;font-size:17px;border:0;padding:3px}
+#popup .brick button:hover{background:white}
+.ops{display:flex;flex:none}
+#adders{justify-content:flex-start;flex-wrap:wrap;margin:12px 0 6px}
+#popup #adders button{font-size:13px;margin:0 5px 4px 0;border-style:dashed}
+#popup .go,#popup #tryIt{background:#147c73;color:white;border-color:#147c73}
+#popup .go{min-width:94px;margin-left:10px;min-height:40px}
+#popup .go:hover,#popup #tryIt:hover{background:#106158}
+.trybar{justify-content:center}
+#popup #tryIt{margin-right:6px;min-width:88px}
+#peekOrder{font-size:12px;color:#31676c;margin:10px 0 4px;overflow-wrap:anywhere;word-break:break-all}
+#peekOrder b{color:white;background:#147c73;border-radius:5px;padding:1px 4px}
+.winFoot{border-top:1px solid #e1e9ef;padding-top:12px}
+#stampShelf{display:flex;flex-wrap:wrap;margin:0 -4px}
+#popup #stampShelf button{width:23%;margin:1%;display:flex;flex-direction:column;align-items:center;font-size:13px;padding:6px 0 9px}
+#popup #stampShelf button:hover,#popup #stampShelf button.chosen{background:#fff5e8;border-color:#ff9860}
+#stampShelf canvas{display:block;width:78px;max-width:90%;height:auto}
+.logCard{border-left:4px solid #c9d7ea;margin:0 0 12px;padding:10px 13px 3px;background:#f4f7fa;border-radius:0 13px 13px 0}
+.logCard:first-child{background:#eaf8f4;border-color:#17a487}
+.logCard b{color:#1d736d}.logCard span{font-size:12px;color:#53667c;float:right}
+.logCard h3{font-size:16px;margin:6px 0}
+#historyBtn,#blocksBtn,#stampBtn{font-weight:700;white-space:nowrap}
+#historyBtn{font-size:12px;color:#426381;padding:0 7px;border:1px solid #dce5ee}
+#blocksBtn{color:#5c419a;background:#f2edff;border:1px solid #d8cafa;padding:0 10px;font-size:13px}
+#blocksBtn.active{color:white;background:#704ac5;border-color:#704ac5}
+#stampBtn{color:#994314;background:#fff4df;border:1px solid #f1d3aa;padding:0 7px;font-size:12px}
+#stampBtn.active{color:white;background:#b14c1f}
+@media(max-width:740px){
+ #win{padding:0 12px 13px}.lab{display:block;margin:8px 0}
+ .stack,.peek{width:100%;padding:0}.peek{position:static;overflow:hidden;padding:9px;margin:8px 0}
+ #monitor{width:40%;float:left;margin:0 8px 0 0}#watchText{margin:0 0 5px;font-size:12px}
+ #popup .trybar button{font-size:12px;padding:5px;min-width:0}
+ #peekOrder{clear:both;padding-top:5px;margin:0}.pPrefs{padding:4px 6px}
+ #popup .pPrefs label{font-size:12px}#popup .brick{font-size:13px;flex-wrap:wrap}
+ #popup .brick select{min-width:39px;font-size:14px}#popup .brick button{min-width:27px;min-height:30px}
+ .ops{margin-left:auto}#popup #stampShelf button{width:31.3%}#popup h2{font-size:17px}
+ #popup .winTop{padding:9px 0}.logCard span{float:none;margin-left:10px}
+}
+
+#stampBtn{height:29px;padding:0 5px}
+#moreShapes{padding:0 5px}
+.toolHeading{font-size:0}
+.toolHeading:before{content:'どうぐ';font-size:12px}
+#rate{white-space:nowrap}
+@media(max-width:1210px){.controls{gap:6px}.speed{margin:0}.project input{max-width:100%}#status{display:none}}
+@media(max-width:1050px){.toolHeading:before{display:none}.controls #play{width:80px}.add i,.speed i,.speed label{display:none}.controls .add{padding:0 7px}.speed{gap:5px}#fps{max-width:69px}#blocksBtn{padding:0 6px}}
+@media(min-width:711px) and (max-width:850px){.toolHeading:before{display:block}.brand{display:none}.controls .add{font-size:12px}.reorder button{padding:0 3px}#remove{padding:0 6px}}
+@media(max-width:710px){
+ #historyBtn{padding:0 4px;font-size:11px}.toolHeading:before{display:block}.toolHeading{justify-content:flex-start}
+ #stampBtn,#moreShapes{height:26px;margin-left:8px;padding:0 9px}
+ #blocksBtn{grid-column:2;grid-row:1;font-size:12px;height:35px}
+ .controls .speed label{display:none}#fps{max-width:80px;width:50%}
+ nav{gap:2px}nav button{padding:0 5px;font-size:12px}
+}
+@media(max-width:380px){nav button,.controls .add,#blocksBtn,#historyBtn{font-size:10px;padding:0 3px}nav .icon{width:27px}#rate{font-size:11px}}
+@media(max-height:710px) and (min-width:711px){#stampBtn{height:25px}}
 </style>
 </head>
 <body>
@@ -366,12 +456,12 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
  <button id="open"><i data-i="folder"></i>開く</button>
  <button id="save"><i data-i="save"></i>保存</button>
  <button class="dark" id="gif"><i data-i="download"></i>GIFにする</button>
- <button class="icon" id="help" aria-label="使い方" title="使い方（?）"><i data-i="help"></i></button>
+ <button id="historyBtn" aria-haspopup="dialog" title="更新履歴を見る">v1.2.0</button><button class="icon" id="help" aria-label="使い方" title="使い方（?）"><i data-i="help"></i></button>
  </nav>
 </header>
 <main>
 <aside class="panel">
- <div class="group"><h2 class="toolHeading">どうぐ<button id="moreShapes" aria-haspopup="dialog"><i data-i="shapes"></i>図形一覧</button></h2><div id="tools"></div></div>
+ <div class="group"><h2 class="toolHeading"><button id="stampBtn" aria-haspopup="dialog">スタンプ</button><button id="moreShapes" aria-haspopup="dialog"><i data-i="shapes"></i>図形一覧</button></h2><div id="tools"></div></div>
  <div class="group" id="paint"><h2>いろ<button id="pick" aria-pressed="false"><i data-i="dropper"></i>スポイト</button><label class="custom" title="好きな色を作る"><span id="sample"></span><input type="color" id="custom" aria-label="好きな色を作る"></label></h2><div id="colors"></div></div>
  <div class="group settings">
  <label for="width">太さ <span class="measure"><b id="tip"></b><output id="size"></output></span></label>
@@ -394,8 +484,8 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
 <section class="timeline panel">
  <div class="controls">
  <button id="play" class="primary" title="再生・ストップ（スペース）"></button>
- <div class="speed"><i data-i="speed"></i><label for="fps">速さ</label><input type="range" min="1" max="24" value="8" id="fps"><output id="rate"></output></div>
- <div class="spacer"></div>
+ <div class="speed"><i data-i="speed"></i><label for="fps">速さ</label><input type="range" min="1" max="60" value="8" id="fps"><output id="rate"></output></div>
+ <button id="blocksBtn" aria-haspopup="dialog">ブロック</button><div class="spacer"></div>
  <button id="blank" class="add" title="右に白いコマを追加（N）"><i data-i="plus"></i>白紙を追加</button>
  <button id="copy" class="add" title="今の絵を右にコピー（D）"><i data-i="copy"></i>コマをコピー</button>
  <div class="row reorder"><button id="back" title="左のコマと入れ替え" aria-label="左に移す"><i data-i="left"></i></button><button id="forward" title="右のコマと入れ替え" aria-label="右に移す"><i data-i="right"></i></button></div>
@@ -404,6 +494,46 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
  <div id="strip" aria-label="コマ一覧"></div>
 </section>
 <input type="file" id="file" accept=".para,.json,application/json,application/octet-stream" hidden>
+<div id="popup" hidden>
+ <div id="win" role="dialog" aria-modal="true" aria-labelledby="winTitle" tabindex="-1">
+  <div class="winTop"><h2 id="winTitle"></h2><button id="dismiss" aria-label="閉じる">×</button></div>
+  <div id="editorPane" hidden>
+   <div class="pPrefs">
+    <label>毎秒 <select id="tempo" aria-label="毎秒のコマ数"></select> コマ</label>
+    <label><select id="stepSkip" aria-label="飛ばすコマ数"></select></label>
+    <label><input type="checkbox" id="cycle">最後にくり返す</label>
+   </div>
+   <div class="lab">
+    <div class="stack">
+     <div class="lineUp"><label><input type="checkbox" id="scriptOn">ブロックを使う</label><button id="example">見本を入れる</button></div>
+     <div id="sampleText"></div>
+     <div id="rows"></div>
+     <div id="adders"><button id="rangeAdd">＋ 範囲</button><button id="allAdd">＋ 全コマ</button><button id="restAdd">＋ 待つ</button></div>
+     <small>上から順に動くよ。大きい番号から始めると逆再生。矢印で順番を入れ替えよう。</small>
+    </div>
+    <div class="peek">
+     <canvas id="monitor" width="320" height="200"></canvas>
+     <div id="watchText"></div>
+     <div class="trybar"><button id="tryIt">▶ ためす</button><button id="tickOne">1つ進む</button></div>
+     <div id="peekOrder"></div>
+     <div id="totalTime"></div>
+    </div>
+   </div>
+   <div class="winFoot"><small id="skipInfo"></small><button id="applyProgram" class="go">決定</button></div>
+  </div>
+  <div id="stampPane" hidden><p>好きな絵を選んで、紙にポン！　指をすべらせると大きさが変わるよ。</p><div id="stampShelf"></div></div>
+  <div id="logPane" hidden>
+    <div class="logCard"><b>v1.2.0　いまのバージョン</b><span>2026.12.06</span>
+    <h3>動かし方も、自分で作ろう！</h3>
+    <p>「ブロック」で好きなところをくり返したり、逆に動かしたり、途中で待ったりできるよ。毎秒60コマまでの速さと、コマ飛ばしも試せるよ。絵のスタンプは12種類。</p></div>
+    <div class="logCard"><b>v1.1.0</b><span>2026.12.06</span>
+    <h3>白いすきまをなくそう</h3><p>丸をぬったときに残る白い線を修正。ペンを止めると形が整うようになったよ。星やハートなど12の図形とスポイトも登場。</p></div>
+    <div class="logCard"><b>v1.0.0</b><span>2026.12.06</span>
+    <h3>パラパラまんが工房、誕生！</h3><p>前の絵をうすく見ながら、次の絵を描いて再生。パソコンのマウスと、iPadの指で描けるようになったよ。</p></div>
+    <small>最初の2つの番号は、当時の更新内容をもとに今回つけました。</small>
+  </div>
+ </div>
+</div>
 <dialog id="shapes">
 <h1>図形を選ぶ</h1>
 <div class="formOptions">
@@ -416,6 +546,8 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
 </dialog>
 <dialog id="guide">
 <h1>パラパラまんがを作ろう</h1>
+<p><b>好きな絵を置いてみよう。</b><br>「スタンプ」で選んだら、紙をタップ。指を離す前に動かすと大きさを変えられるよ。</p>
+<p><b>ブロックで動きを作ろう。</b><br>「ブロック」→「見本を入れる」→「ためす」で見てみよう。「決定」で作品に記録。「最後にくり返す」を外すと1周で止まるよ。コマ飛ばしは各区間の最後の絵を必ず見せるよ。GIFにも順番と待ち時間が入るよ（毎秒50コマまで）。右上のバージョン番号から更新履歴を見られるよ。</p>
 <p class="touchHelp">指で紙をなぞると描けるよ。拡大したら「紙を動かす」を押して、見たいところまで紙をずらそう。もう一度押すと絵が描けるよ。</p>
 <p><b>線の終わりで、指を止めてみよう。</b><br>ペンで線を引き、離さずに約0.6秒待つと、直線に整うよ。そのまま動かして向きや長さを決めよう。丸や四角も一周して止めると形が整うよ。自由に描きたいときは「長押し補正」を外そう。</p>
 <p><b>星やハートも描けるよ。</b><br>「図形一覧」で「中もぬる」や「縦横をそろえる」を選んで、使いたい形を押そう。絵と同じ色が欲しいときは「スポイト」で今のコマの色を取れるよ。</p>
@@ -424,7 +556,7 @@ body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-in
 <li><b>「新しく描く」で、丸をひとつ描こう。</b><br>「まる」を選び、指かマウスで斜めに引く。Shift キーを押すと、まんまるになるよ。</li>
 <li><b>「白紙を追加」で、次の絵に進もう。</b><br>前の絵がうすく見えるよ。丸を少し右にずらして描いてみよう。うすい絵は再生すると消えるよ。</li>
 <li><b>「コマをコピー」でもっとかんたんに。</b><br>コピーしたら、そのままドラッグして絵を動かせるよ。顔だけ動かしたいときは「囲んで移動」で顔を囲み、中を引っぱろう。選び直すには囲みの外をクリック。</li>
-<li><b>「再生」で動かそう！</b><br>最後の次は最初に戻るよ。止まる時間を長くしたいところでは、同じ絵を何枚かコピーしてみよう。</li>
+<li><b>「再生」で動かそう！</b><br>ふつうは最後の次に最初に戻るよ。止まる時間を長くしたいところでは、同じ絵を何枚かコピーしてみよう。</li>
 </ol>
 <p>線がふるえるときは「手ぶれ補正」を強くして、ゆっくり描こう。拡大したら、マウスの中央ボタンを押しながら動かすと紙をずらせるよ。</p>
 <p><b>続きは「保存」で .para、見せるときは「GIFにする」。</b><br>保存方法は端末によって変わるよ。次は「開く」で .para を選ぼう。ブラウザーの自動保存はこの端末の直近の1作品だけ。大切な作品は必ずファイルにも保存しよう。</p>
@@ -610,7 +742,7 @@ const colors=['#25344c','#78889c','#c8d3dc','#ffffff','#885239','#ffce9b',
   '#62c9f6','#3275ec','#5a52be','#ac73df','#fc78a8','#ffa59a'];
 const colorNames='すみ色 灰色 うすい灰色 白 茶色 うすだいだい 赤 オレンジ 黄色 黄緑 緑 青緑 水色 青 あい色 紫 ピンク サーモン'.split(' ');
 let frames=[], at=0, sample=false, tool='pen', color=colors[0], zoom=1;
-let undo=[], redo=[], active=null, box=null, playing=false, clock=0, busy=false;
+let undo=[], redo=[], active=null, box=null, playing=false, busy=false;
 let dirty=false, toastTimer, autoTimer, revision=0;
 const cur=()=>frames[at];
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
@@ -623,6 +755,7 @@ function setTool(id){
   if(active || playing)return;
   panButton(false);tool=id;box=null;markBox();
   for(const b of $('tools').children)b.setAttribute('aria-pressed',b.classList.toggle('on',b.dataset.tool===id));
+  $('stampBtn').className=tool==='stamp'?'active':'';
   $('pick').setAttribute('aria-pressed',String(tool==='pick'));
   $('moreShapes').classList.toggle('selected',!!shapes[tool]);
   screenCanvas.style.cursor=tool==='move'?'move':tool==='fill'?'cell':'crosshair';
@@ -632,7 +765,7 @@ function choose(hex){
   if(active || playing)return;
   color=hex;$('sample').style.background=hex;$('custom').value=hex;
   for(const b of $('colors').children)b.setAttribute('aria-pressed',b.classList.toggle('on',b.dataset.color===hex));
-  if(['eraser','select','move','pick'].includes(tool))setTool('pen');
+  if(['eraser','select','move','pick','stamp'].includes(tool))setTool('pen');
   $('tip').style.background=hex;
 }
 for(const [id,[label,tip]] of Object.entries(tools)){
@@ -696,7 +829,7 @@ function render(image=cur()){
 }
 function hint(){
   $('counter').textContent=(at+1)+' / '+frames.length+' コマ';
-  let tip=tool==='pick'?'今のコマから、使いたい色を押そう。':shapes[tool]?shapes[tool]+'　'+
+  let tip=tool==='stamp'?stampNames[stampId]+'を押して置こう。ドラッグで大きさを変えられるよ。':tool==='pick'?'今のコマから、使いたい色を押そう。':shapes[tool]?shapes[tool]+'　'+
     (['line','arrow'].includes(tool)?($('regular').checked?'45度ずつ':'自由な向き'):($('solid').checked?'中もぬる':'ふちだけ')+($('regular').checked?'・縦横同じ':''))+'　紙の上で引いてみよう。':
     tool==='pen'&&!$('hold').checked?'自由に線を描こう。手ぶれ補正で線がなめらかになるよ。':tools[tool][1];
   $('holdLabel').hidden=tool!=='pen'||playing;
@@ -781,22 +914,20 @@ function swap(d){
 $('back').onclick=()=>swap(-1);$('forward').onclick=()=>swap(1);
 function playbackUI(){
   $('play').innerHTML='<i>'+icon(playing?'stop':'play')+'</i>'+(playing?'停止':'再生');
-  for(const id of ['blank','copy','clear','tools','paint','plusFrame','moreShapes'])block($(id),playing);
+  for(const id of ['blank','copy','clear','tools','paint','plusFrame','moreShapes','stampBtn'])block($(id),playing);
   $('cursor').style.display='none';focusFrame();
 }
-function stop(){if(playing){playing=false;cancelAnimationFrame(clock);playbackUI()}}
+function stop(){if(playing){playing=false;if(player)player();player=null;playbackUI()}}
 function toggle(){
   if(active||busy)return;
   if(playing)return stop();
   if(frames.length<2)return note('「白紙を追加」か「コマをコピー」で、2枚目を作ろう。');
-  playing=true;box=null;playbackUI();let prev=performance.now();
-  function tick(now){
-    if(!playing)return;
-    const delta=1000/+$('fps').value;
-    if(now-prev>=delta){at=(at+1)%frames.length;prev=now-((now-prev)%delta);focusFrame()}
-    clock=requestAnimationFrame(tick);
-  }
-  clock=requestAnimationFrame(tick);
+  const order=sequence(plan,frames.length);
+  playing=true;box=null;playbackUI();
+  player=runList(order,plan.loop,getRate,i=>{
+    at=order[i].n;focusFrame();
+    $('hint').textContent=infoFor(order[i],plan)+'　もう一度押すと止まるよ。';
+  },stop,!plan.on&&!plan.skip&&plan.loop?at:0);
 }
 $('play').onclick=toggle;
 
@@ -1084,7 +1215,7 @@ function brush(e){
 screenCanvas.onpointerleave=()=>$('cursor').style.display='none';
 screenCanvas.oncontextmenu=e=>e.preventDefault();
 screenCanvas.onpointerdown=e=>{
-  if(active||playing||busy||e.button>1)return;
+  if(popupKey||active||playing||busy||e.button>1)return;
   e.preventDefault();document.activeElement.blur();if(!e.legacy&&screenCanvas.setPointerCapture)screenCanvas.setPointerCapture(e.pointerId);
   const p=point(e);
   if(e.button===1||panMode){
@@ -1124,6 +1255,7 @@ function preview(e,finish=false){
       $('hint').textContent=shapes[shape.kind]+'に整えたよ。'+(shape.kind==='line'?'そのまま動かして長さや向きを変えられるよ。':'指を離すと決まるよ。');
     });
   }
+  if(a.mode==='stamp'){stampOn(g,stampId,s,p);render(a.work);return}
   if(a.snapped){previewAt(a,p);return}
   if(a.mode==='pen'||a.mode==='eraser'){
     if(a.mode==='eraser')g.globalCompositeOperation='destination-out';
@@ -1170,7 +1302,7 @@ function cancelStroke(){
 }
 screenCanvas.onlostpointercapture=screenCanvas.onpointercancel=e=>{if(active&&active.id===e.pointerId)cancelStroke()};
 document.addEventListener('keydown',e=>{
-  if(e.isComposing||busy||document.querySelector('dialog[open]')||e.target===$('name'))return;
+  if(popupKey||e.isComposing||busy||document.querySelector('dialog[open]')||e.target===$('name'))return;
   if(e.key==='Escape'){cancelStroke();stop();box=null;render();return}
   if(active||e.altKey)return;
   const key=e.key.toLowerCase();
@@ -1284,21 +1416,34 @@ function lzw(pixels){
 }
 async function animatedGIF(drawings,fps){
   const word=n=>[n&255,n>>8],u8=arr=>Uint8Array.from(arr);
-  const parts=['GIF89a',u8([...word(W),...word(H),0x70,0,0,33,255,11]),'NETSCAPE2.0',u8([3,1,0,0,0])];
+  fps=Math.min(fps,50);
+  const parts=['GIF89a',u8([...word(W),...word(H),0x70,0,0])];
+  if(plan.loop)parts.push(u8([33,255,11]),'NETSCAPE2.0',u8([3,1,0,0,0]));
   const flat=paper(),g=flat.getContext('2d',{willReadFrequently:true});
-  for(let i=0;i<drawings.length;i++){
-    note('GIFを作っています　'+(i+1)+' / '+drawings.length,10000);
-    await new Promise(r=>setTimeout(r,0));
-    g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.drawImage(drawings[i],0,0);
-    const {table,pixels}=indexed(flat),bytes=lzw(pixels);
-    const delay=Math.round(100*(i+1)/fps)-Math.round(100*i/fps);
-    parts.push(u8([33,249,4,4,...word(delay),0,0,44,0,0,0,0,...word(W),...word(H),135]),table,u8([8]));
-    for(let k=0;k<bytes.length;k+=255){
-      const block=bytes.subarray(k,k+255);parts.push(u8([block.length]),block);
+  const order=sequence(plan,drawings.length),encoded=new Map();
+  let seconds=0,centis=0,bytesTotal=0;
+  try{
+    for(let i=0;i<order.length;i++){
+      const entry=order[i],drawing=drawings[entry.n];
+      if(!encoded.has(drawing)){
+        note('GIFを作っています　'+(i+1)+' / '+order.length,10000);
+        await new Promise(r=>setTimeout(r,0));
+        g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.drawImage(drawing,0,0);
+        const {table,pixels}=indexed(flat),bytes=lzw(pixels);
+        const data=[u8([44,0,0,0,0,...word(W),...word(H),135]),table,u8([8])];
+        for(let k=0;k<bytes.length;k+=255){
+          const block=bytes.subarray(k,k+255);data.push(u8([block.length]),block);
+        }
+        data.push(u8([0]));encoded.set(drawing,new Blob(data));
+      }
+      seconds+=entry.ms?entry.ms/1000:1/fps;
+      const delay=Math.round(seconds*100)-centis;centis+=delay;
+      const img=encoded.get(drawing);bytesTotal+=img.size+8;
+      if(bytesTotal>(oldTouch?32:120)*1024*1024)throw Error('longGIF');
+      parts.push(u8([33,249,4,4,...word(delay),0,0]),img);
     }
-    parts.push(u8([0]));
-  }
-  parts.push(u8([59]));return new Blob(parts,{type:'image/gif'});
+    parts.push(u8([59]));return new Blob(parts,{type:'image/gif'});
+  }finally{flat.width=0}
 }
 
 // A small, private shelf for Safari versions without file downloads.
@@ -1360,16 +1505,16 @@ async function openShelf(){
 }
 $('importFile').onclick=()=>{closeShelf();$('file').click()};
 
-// The portable file contains only the project's name, tempo and PNG frames.
+// Keep the v1 envelope. Earlier projects default to sequential playback.
 const cache=new WeakMap();
 function pack(){
-  return {format:'ParaParaSketch',version:1,title:$('name').value,fps:+$('fps').value,at,
+  return {format:'ParaParaSketch',version:1,appVersion:'1.2.0',playback:plan,title:$('name').value,fps:+$('fps').value,at,
     frames:frames.map(c=>{if(!cache.has(c))cache.set(c,c.toDataURL('image/png'));return cache.get(c)})};
 }
 async function unpack(value){
   if(!value||value.format!=='ParaParaSketch'||value.version!==1||
     !Array.isArray(value.frames)||!value.frames.length||value.frames.length>MAX||
-    !Number.isInteger(value.fps)||value.fps<1||value.fps>24||typeof value.title!=='string')throw Error('format');
+    !Number.isInteger(value.fps)||value.fps<1||value.fps>60||typeof value.title!=='string')throw Error('format');
   const result=[];
   for(const data of value.frames){
     if(typeof data!=='string'||data.length>4000000||!data.startsWith('data:image/png;base64,iVBORw0KGgo'))throw Error('PNG');
@@ -1380,7 +1525,7 @@ async function unpack(value){
     if(img.naturalWidth!==W||img.naturalHeight!==H)throw Error('size');
     result.push(paper(img));
   }
-  return [result,value.title.slice(0,40),value.fps,Number.isInteger(value.at)?clamp(value.at,0,result.length-1):0];
+  return [result,value.title.slice(0,40),value.fps,Number.isInteger(value.at)?clamp(value.at,0,result.length-1):0,false,safePlan(value.playback)];
 }
 function download(blob,suffix){
   const a=document.createElement('a'),url=URL.createObjectURL(blob);
@@ -1424,7 +1569,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&autoTimer)
 window.addEventListener('beforeunload',e=>{
   if(dirty && $('status').textContent!=='自動保存済み'){e.preventDefault();e.returnValue=true}
 });
-function install(drawings,title,speed,index=0,example=false){
+function install(drawings,title,speed,index=0,example=false,program=null){
+  setPlan(program);
   stop();clearTimeout(autoTimer);autoTimer=null;revision++;
   const old=undo.concat(redo,[state()]);frames=drawings;at=index;sample=example;undo=[];redo=[];box=null;dirty=false;releaseOld(old);
   $('name').value=title;$('fps').value=speed;$('onion').checked=true;
@@ -1481,9 +1627,295 @@ $('gif').onclick=async()=>{
       $('preview').addEventListener('close',()=>{URL.revokeObjectURL(url);$('movie').removeAttribute('src')},{once:true});
       show($('preview'));
     }else{download(blob,'.gif');note('GIFのダウンロードを開始したよ。')}}
-  catch(error){note('GIFを作れませんでした。作品を保存してから、もう一度試してね。')}
+  catch(error){if(error.message==='longGIF'){note('GIFが大きすぎるよ。くり返しを減らすか、コマを飛ばしてみよう。',5000);return}note('GIFを作れませんでした。作品を保存してから、もう一度試してね。')}
   finally{lock(false)}
 };
+var canGIF=true;
+function getRate(){return +$('fps').value}
+function saveRate(rate){$('fps').value=rate;settings();changed()}
+function blockModal(){return active||busy}
+function useStamp(){setTool('stamp')}
+// Playback is a list of references to frame positions, independent of drawing history.
+var plan, draftPlan, stampId=0, popupKey='', previousFocus, testList=[], testPos=0, player=null, tester=null;
+function numberIn(v,min,max,fallback){
+  return typeof v==='number' && isFinite(v) ? Math.max(min,Math.min(max,Math.floor(v))) : fallback;
+}
+function safePlan(v){
+  v=v||{};
+  var rows=[];
+  if(Array.isArray(v.rows))v.rows.slice(0,16).forEach(function(r){
+    if(!r||['range','wait','all'].indexOf(r.kind)<0)return;
+    rows.push({kind:r.kind,from:numberIn(r.from,1,80,1),to:numberIn(r.to,1,80,1),times:numberIn(r.times,1,20,1),ms:numberIn(r.ms,100,10000,500)});
+  });
+  return {skip:numberIn(v.skip,0,9,0),loop:v.loop!==false,on:v.on===true&&rows.length>0,rows:rows};
+}
+function setPlan(v){
+  plan=safePlan(v);
+  $('blocksBtn').className=plan.on||plan.skip||!plan.loop?'active':'';
+  $('blocksBtn').textContent='ブロック'+(plan.skip?' +'+plan.skip:plan.on?' ✓':'');
+  $('blocksBtn').title='再生ブロックとコマ飛ばし　'+(plan.on?'使用中':'通常再生')+'・'+plan.skip+'コマ飛ばし';
+}
+function sequence(config,n){
+  var seq=[],list=config.on?config.rows:[{kind:'all',times:1}];
+  list.forEach(function(row,b){
+    if(row.kind==='wait'){
+      seq.push({n:seq.length?seq[seq.length-1].n:0,b:b,r:1,ms:row.ms});return;
+    }
+    var start=row.kind==='all'?1:Math.min(n,row.from),end=row.kind==='all'?n:Math.min(n,row.to);
+    var step=(end>=start?1:-1)*(config.skip+1);
+    for(var repeat=1;repeat<=row.times;repeat++){
+      for(var f=start;;f+=step){
+        seq.push({n:f-1,b:b,r:repeat,ms:0});
+        if(f===end)break;
+        if((f+step-end)*step>0)f=end-step;
+      }
+    }
+  });
+  return seq;
+}
+function infoFor(item,config){
+  if(!config.on)return config.skip?config.skip+'コマ飛ばし':'再生中';
+  var row=config.rows[item.b];
+  return 'ブロック '+(item.b+1)+'　'+(item.ms?'待つ '+item.ms/1000+'秒':item.r+' / '+row.times+' 回目');
+}
+// Use the elapsed time, including missed repaints on slower devices.
+function runList(list,loop,rate,put,finish,from){
+  var index=from||0,elapsed=0,handle,prev=performance.now(),live=true;
+  function tick(now){
+    if(!live)return;
+    elapsed+=Math.min(1000,Math.max(0,now-prev));prev=now;
+    var before=index,ms=list[index].ms||1000/rate();
+    while(elapsed+1e-7>=ms){
+      elapsed-=ms;index++;
+      if(index===list.length){
+        if(!loop){live=false;put(list.length-1);finish();return}
+        index=0;
+      }
+      ms=list[index].ms||1000/rate();
+    }
+    if(before!==index)put(index);
+    handle=requestAnimationFrame(tick);
+  }
+  put(index);handle=requestAnimationFrame(tick);
+  return function(){live=false;cancelAnimationFrame(handle)};
+}
+function hideWin(){
+  stopTry();popupKey='';$('popup').hidden=true;document.body.classList.remove('modalUp');
+  if(previousFocus)previousFocus.focus();
+}
+function openWin(key,title){
+  if(blockModal())return;
+  stop();previousFocus=document.activeElement;popupKey=key;
+  ['stamp','editor','log'].forEach(function(k){$(k+'Pane').hidden=k!==key});
+  $('winTitle').textContent=title;$('win').className=key==='editor'?'':'mini';
+  $('popup').hidden=false;document.body.classList.add('modalUp');
+  $('win').focus();$('win').scrollTop=0;
+}
+$('dismiss').onclick=hideWin;
+$('popup').onclick=function(e){if(e.target===this)hideWin()};
+document.addEventListener('keydown',function(e){
+  if(!popupKey)return;
+  if(e.key==='Escape'||e.keyCode===27){e.preventDefault();hideWin();return}
+  if(e.key==='Tab'||e.keyCode===9){
+    var t=Array.prototype.filter.call($('win').querySelectorAll('button,select,input'),function(el){return !el.disabled&&el.offsetWidth>0});
+    if(e.shiftKey&&(e.target===t[0]||e.target===$('win'))){e.preventDefault();t[t.length-1].focus()}
+    if(!e.shiftKey&&e.target===t[t.length-1]){e.preventDefault();t[0].focus()}
+  }
+},true);
+$('historyBtn').onclick=function(){openWin('log','更新履歴')};
+function option(el,value,text){
+  var o=document.createElement('option');o.value=value;o.textContent=text;el.appendChild(o);
+}
+for(var speedOpt=1;speedOpt<=60;speedOpt++)option($('tempo'),speedOpt,speedOpt);
+for(var jumpOpt=0;jumpOpt<=9;jumpOpt++)option($('stepSkip'),jumpOpt,jumpOpt?jumpOpt+'コマ飛ばす':'飛ばさない');
+function stopTry(){if(tester)tester();tester=null;$('tryIt').textContent='▶ ためす'}
+function displayTest(pos){
+  testPos=pos;
+  var entry=testList[pos],ctx=$('monitor').getContext('2d');
+  ctx.fillStyle='white';ctx.fillRect(0,0,320,200);ctx.drawImage(frames[entry.n],0,0,320,200);
+  $('watchText').textContent=(entry.n+1)+'コマ目　'+(draftPlan.on?infoFor(entry,draftPlan).replace('ブロック ','#'):'');
+  var nodes=$('rows').children;
+  for(var i=0;i<nodes.length;i++)nodes[i].classList.toggle('live',draftPlan.on&&i===entry.b);
+  var first=Math.max(0,Math.min(pos-3,testList.length-8)),pieces=[];
+  for(var j=first;j<Math.min(first+8,testList.length);j++){
+    var val=testList[j].ms?'待':String(testList[j].n+1);
+    pieces.push(pos===j?'<b>'+val+'</b>':val);
+  }
+  $('peekOrder').innerHTML=(first?'… ':'')+pieces.join(' → ')+(first+8<testList.length?' …':'');
+}
+function updateTest(){
+  stopTry();draftPlan.on=$('scriptOn').checked&&draftPlan.rows.length>0;
+  draftPlan.skip=+$('stepSkip').value;draftPlan.loop=$('cycle').checked;
+  $('rows').className=draftPlan.on?'':'off';
+  testList=sequence(draftPlan,frames.length);displayTest(0);
+  var dur=0,len=0;
+  testList.forEach(function(it){dur+=it.ms||1000/+$('tempo').value;if(!it.ms)len++});
+  $('totalTime').textContent='1周 '+len+'枚 ・ 約'+(dur/1000).toFixed(2)+'秒';
+  $('skipInfo').textContent=(draftPlan.skip?'区間の最後の絵は必ず表示。':'元の絵や順番はそのまま。')+
+    (draftPlan.loop?'最後は最初に戻るよ。':'最後の絵で止まるよ。')+(canGIF&&+$('tempo').value>50?' GIFは毎秒50コマまで。':'');
+}
+function drawRows(){
+  var wrap=$('rows');wrap.textContent='';
+  var rows=draftPlan.rows,n=frames.length;
+  rows.forEach(function(row,i){
+    var unit=document.createElement('div'),fields=document.createElement('div'),ops=document.createElement('div');
+    unit.className='brick '+row.kind;ops.className='ops';
+    function txt(s){fields.appendChild(document.createTextNode(s))}
+    function field(key,label,count){
+      var el=document.createElement('select');el.setAttribute('aria-label',(i+1)+'番の'+label);el.className=key;
+      if(key==='ms'){
+        [100,200,300,500,1000,1500,2000,3000,5000,10000].forEach(function(x){option(el,x,x/1000)});
+        el.value=row.ms;if(!el.value){option(el,row.ms,row.ms/1000);el.value=row.ms}
+      }else{
+        for(var k=1;k<=count;k++)option(el,k,k);
+        el.value=Math.min(count,row[key]);
+      }
+      el.onchange=function(){row[key]=+el.value;$('scriptOn').checked=true;updateTest()};
+      fields.appendChild(el);
+    }
+    function op(text,label,fn,disabled){
+      var b=document.createElement('button');b.textContent=text;b.disabled=!!disabled;
+      b.setAttribute('aria-label',(i+1)+'番を'+label);b.onclick=function(){fn();drawRows()};ops.appendChild(b);
+    }
+    if(row.kind==='wait'){field('ms','待ち時間');txt(' 秒 待つ')}
+    else{
+      if(row.kind==='all')txt('全コマを ');
+      else{field('from','始め',n);txt(' → ');field('to','終わり',n);txt(' を ')}
+      field('times','回数',20);txt(' 回');
+    }
+    op('↑','上へ',function(){rows.splice(i-1,0,rows.splice(i,1)[0])},i===0);
+    op('↓','下へ',function(){rows.splice(i+1,0,rows.splice(i,1)[0])},i===rows.length-1);
+    op('×','削除',function(){rows.splice(i,1);if(!rows.length)$('scriptOn').checked=false});
+    unit.appendChild(fields);unit.appendChild(ops);wrap.appendChild(unit);
+  });
+  ['rangeAdd','allAdd','restAdd'].forEach(function(k){$(k).disabled=rows.length>=16});
+  updateTest();
+}
+function rowFor(kind,times){return {kind:kind,from:1,to:frames.length,times:times||1,ms:500}}
+$('blocksBtn').onclick=function(){
+  if(blockModal())return;
+  openWin('editor','再生ブロック');
+  draftPlan=safePlan(plan);
+  $('tempo').value=getRate();$('cycle').checked=plan.loop;$('stepSkip').value=plan.skip;$('scriptOn').checked=plan.on;
+  $('sampleText').textContent='見本　1〜'+Math.min(10,frames.length)+'コマを3回 → 全'+frames.length+'コマを1回';
+  if(!draftPlan.rows.length)draftPlan.rows.push(rowFor('all'));
+  drawRows();
+};
+$('example').onclick=function(){
+  var first=rowFor('range',3);first.to=Math.min(10,frames.length);
+  draftPlan.rows=[first,rowFor('all')];$('cycle').checked=false;$('scriptOn').checked=true;$('stepSkip').value=0;drawRows();
+};
+['range','all','rest'].forEach(function(k){
+  $(k+'Add').onclick=function(){
+    if(draftPlan.rows.length>=16)return;
+    draftPlan.rows.push(rowFor(k==='rest'?'wait':k));$('scriptOn').checked=true;drawRows();
+    var row=$('rows').lastChild;if(row.getBoundingClientRect().bottom>$('win').getBoundingClientRect().bottom-20)row.scrollIntoView(false);
+  };
+});
+$('scriptOn').onchange=function(){if(this.checked&&!draftPlan.rows.length){draftPlan.rows.push(rowFor('all'));drawRows()}else updateTest()};
+$('tempo').onchange=$('cycle').onchange=$('stepSkip').onchange=updateTest;
+$('tickOne').onclick=function(){stopTry();displayTest((testPos+1)%testList.length)};
+$('tryIt').onclick=function(){
+  if(tester){stopTry();return}
+  $('tryIt').textContent='■ 停止';
+  tester=runList(testList,draftPlan.loop,function(){return +$('tempo').value},displayTest,stopTry);
+};
+$('applyProgram').onclick=function(){
+  setPlan(draftPlan);saveRate(+$('tempo').value);hideWin();
+  note('再生の設定を保存したよ。「再生」で動かそう。');
+};
+setPlan(null);
+
+// Original vector stamps. Draw at the final resolution so they also work offline.
+var stampNames=['ねこ','うさぎ','ひよこ','おばけ','さかな','くじら','ロボット','ロケット','くるま','おひさま','くも','お花'];
+function paintStamp(g,k,x,y,r){
+  var dark='#27374f',gold='#ffcf4d',pink='#ff97a5',milk='#fffdf6',red='#f66352',aqua='#72d8cf',blue='#65b8ee',i,t;
+  g.save();g.translate(x,y);g.scale(r/50,r/50);g.strokeStyle=dark;g.lineWidth=2.9;g.lineJoin=g.lineCap='round';
+  function path(fill,points){
+    g.beginPath();g.moveTo(points[0],points[1]);
+    for(var j=2;j<points.length;j+=2)g.lineTo(points[j],points[j+1]);
+    if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.stroke();
+  }
+  function oval(color,cx,cy,w,h,bare){
+    g.save();g.translate(cx,cy);g.scale(w,h);g.beginPath();g.arc(0,0,1,0,2*Math.PI);g.restore();
+    g.fillStyle=color;g.fill();if(!bare)g.stroke();
+  }
+  function smile(cx,cy,w){
+    g.beginPath();g.moveTo(cx-w,cy);g.quadraticCurveTo(cx,cy+w*1.5,cx+w,cy);g.stroke();
+  }
+  function face(cx,cy,s){
+    for(var u=-1;u<=1;u+=2){oval(dark,cx+u*12*s,cy,2.4*s,3.4*s,true);oval(pink,cx+u*18*s,cy+6*s,4.6*s,2.7*s,true)}
+    smile(cx,cy+4*s,5*s);
+  }
+  function finish(color){g.closePath();g.fillStyle=color;g.fill();g.stroke()}
+  if(k===0){
+    g.beginPath();g.moveTo(-35,0);g.lineTo(-32,-35);g.lineTo(-12,-21);g.quadraticCurveTo(0,-25,12,-21);
+    g.lineTo(32,-35);g.lineTo(35,0);g.bezierCurveTo(44,48,-44,48,-35,0);finish('#ffbf68');
+    path(pink,[-26,-23,-17,-16,-27,-12]);path(pink,[26,-23,17,-16,27,-12]);
+    oval(milk,0,15,18,13,true);face(0,5,1.15);for(i=-1;i<=1;i+=2){path(null,[23*i,10,41*i,6]);path(null,[24*i,15,41*i,18])}
+  }else if(k===1){
+    for(i=-1;i<=1;i+=2){oval(milk,i*15,-19,10,25);oval(pink,i*15,-22,5,15,true)}
+    oval(milk,0,12,33,26);face(0,10,1.2);
+  }else if(k===2){
+    path(null,[-10,30,-10,39,-17,39]);path(null,[10,30,10,39,17,39]);
+    path(null,[-3,-29,-8,-40,0,-33,5,-42]);oval(gold,0,1,31,32);oval(gold,-30,12,9,12);oval(gold,30,12,9,12);
+    face(0,-4,1.1);path('#ff903e',[-8,3,0,-1,8,3,0,8]);
+  }else if(k===3){
+    g.beginPath();g.moveTo(-32,34);g.lineTo(-32,-4);g.bezierCurveTo(-32,-48,32,-48,32,-4);g.lineTo(32,34);
+    for(i=0;i<3;i++)g.quadraticCurveTo(21-i*21,18,10-i*21,34);
+    finish('#ede8ff');face(0,-7,1.18);oval(pink,0,6,5,6);path(null,[-5,2,5,2]);
+  }else if(k===4){
+    path(gold,[-20,0,-43,-21,-39,0,-43,21]);path(gold,[-12,-15,-4,-31,16,-16]);
+    oval('#ff9471',6,0,33,23);oval(milk,20,-4,6,7);oval(dark,22,-4,3,4,true);smile(26,6,4);
+    path(gold,[1,-2,-13,0,-3,10]);oval(blue,35,-25,4,4);oval(aqua,24,-35,3,3);
+  }else if(k===5){
+    g.beginPath();g.moveTo(-44,-16);g.quadraticCurveTo(-32,-16,-28,-7);g.quadraticCurveTo(-22,-20,-12,-19);
+    g.quadraticCurveTo(-14,-7,-22,0);g.bezierCurveTo(-5,11,-13,-24,15,-20);g.bezierCurveTo(52,-18,52,34,5,30);g.quadraticCurveTo(-26,30,-30,0);finish(blue);
+    face(13,4,.8);path(null,[10,-25,5,-32,0,-32]);path(null,[15,-26,19,-35,25,-36]);oval(aqua,29,-33,3,3);
+  }else if(k===6){
+    path(null,[0,-22,0,-36]);oval(red,0,-38,5,5);
+    path(gold,[-39,-6,39,-6,39,13,-39,13]);path(aqua,[-32,-21,32,-21,32,30,-32,30]);
+    path(dark,[-24,-13,24,-13,24,12,-24,12]);oval(milk,-12,0,4,6,true);oval(milk,12,0,4,6,true);
+    path(null,[-10,21,10,21]);oval(red,21,21,3,3,true);
+  }else if(k===7){
+    g.rotate(.58);path(gold,[-10,20,0,43,10,20]);path(red,[-14,-3,-29,12,-29,30,-12,21]);path(red,[14,-3,29,12,29,30,12,21]);
+    g.beginPath();g.moveTo(0,-43);g.quadraticCurveTo(25,-23,14,23);g.lineTo(-14,23);g.quadraticCurveTo(-25,-23,0,-43);finish(milk);
+    path(red,[-13,-24,0,-43,13,-24]);oval(blue,0,-4,10,10);oval(milk,-3,-7,3,3,true);path(null,[-14,16,14,16]);
+  }else if(k===8){
+    path(red,[-40,18,-40,-5,-29,-10,-18,-26,11,-26,25,-8,41,0,41,18]);
+    path('#d5f5ff',[-23,-9,-15,-21,8,-21,17,-9]);path(null,[-3,-21,-3,-9]);
+    for(i=-1;i<=1;i+=2){oval(dark,23*i,19,10,10);oval(milk,23*i,19,4,4,true)}oval(gold,34,5,4,4,true);
+  }else if(k===9){
+    for(i=0;i<12;i++){t=i*Math.PI/6;path(null,[34*Math.cos(t),34*Math.sin(t),42*Math.cos(t),42*Math.sin(t)])}
+    oval(gold,0,0,27,27);face(0,-3,1);
+  }else if(k===10){
+    g.beginPath();g.moveTo(-25,22);g.bezierCurveTo(-48,22,-48,-10,-26,-10);g.bezierCurveTo(-19,-39,15,-40,21,-11);
+    g.bezierCurveTo(50,-13,51,22,24,22);finish('#e1f5ff');face(0,-1,1);
+  }else{
+    path(null,[0,0,0,40]);path('#66c687',[0,37,-20,33,-26,19,-9,21]);path('#66c687',[0,33,19,28,26,16,9,18]);
+    for(i=0;i<6;i++){t=i*Math.PI/3;oval('#ff9eae',21*Math.cos(t),-10+21*Math.sin(t),12,12)}
+    oval(gold,0,-10,17,17);face(0,-12,.61);
+  }
+  g.restore();
+}
+function stampOn(g,id,start,end){
+  var dx=end.x-start.x,dy=end.y-start.y,d=Math.sqrt(dx*dx+dy*dy);
+  paintStamp(g,id,start.x,start.y,d<9?W*.104:Math.min(W*.6,Math.max(14,d)));
+}
+function showStamps(){
+  if(blockModal())return;
+  openWin('stamp','イラストスタンプ');
+  if(!$('stampShelf').children.length)stampNames.forEach(function(name,i){
+    var b=document.createElement('button'),c=document.createElement('canvas');
+    c.width=c.height=144;paintStamp(c.getContext('2d'),i,72,72,70);
+    b.appendChild(c);b.appendChild(document.createTextNode(name));b.setAttribute('data-stamp',i);
+    b.onclick=function(){stampId=i;hideWin();useStamp()};
+    $('stampShelf').appendChild(b);
+  });
+  for(var i=0;i<stampNames.length;i++)$('stampShelf').children[i].className=tool==='stamp'&&stampId===i?'chosen':'';
+}
+$('stampBtn').onclick=showStamps;
+
 async function start(){
   lock(true);
   try{
