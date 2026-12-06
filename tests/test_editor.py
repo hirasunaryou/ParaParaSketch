@@ -106,6 +106,35 @@ def test_editor():
         assert pixel(150,100)[3]>0
         tool('line');drag(700,100,800,100)
         assert pixel(750,100)[3]>0
+        # A circular stroke must form one solid disk after a same-colour fill.
+        click('#clear'); tool('oval'); drag(160,120,460,420)
+        tool('fill'); drag(310,270,310,270)
+        assert js("""()=>{
+          const c=cur().getContext('2d'),data=c.getImageData(0,0,960,600).data;
+          for(let y=116;y<425;y++)for(let x=156;x<465;x++){
+            const radius=Math.hypot(x+.5-310,y+.5-270),alpha=data[(y*960+x)*4+3];
+            if(radius<151&&alpha!==255)return false;
+            if(radius>158&&alpha!==0)return false;
+          }
+          return true;
+        }""")
+        click('#undo'); assert pixel(310,270)[3]==0
+        click('#redo'); assert pixel(310,270)[3]==255
+        click('#moreShapes'); click('#solid'); click('[data-form="star"]')
+        drag(500,150,700,350)
+        assert pixel(600,250)[3]==255
+        picked=pixel(600,250)[:3]
+        click('[data-color="#ffcf38"]')
+        click('#pick');drag(600,250,600,250)
+        assert js('color')=='#'+bytes(picked).hex()
+        tool('pen')
+        r=a.locator('#screen').bounding_box()
+        def move(x,y):
+            a.mouse.move(r['x']+x*r['width']/960,r['y']+y*r['height']/600)
+        move(150,500);a.mouse.down();move(260,525);move(400,500)
+        wait("active && active.snapped && active.snapped.kind==='line'")
+        move(600,500);a.mouse.up()
+        assert pixel(260,500)[3]==255 and pixel(260,525)[3]==0
         for w,h in [(1366,768),(1280,620),(1024,720),(1536,900)]:
             a.set_viewport_size({'width':w,'height':h});a.wait_for_timeout(150)
             assert js("['aside','header','.controls','.bar','#viewport'].every(s=>{const el=document.querySelector(s);return el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1})")
