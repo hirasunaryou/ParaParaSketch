@@ -2566,7 +2566,8 @@ function asInput(parent,v,type,label,onchange){
  inp.onchange=function(){
   if(type==='number'&&(inp.value===''||!isFinite(+inp.value))){inp.value=v;return}
   var next=type==='number'?limit(+inp.value,-9999,9999):inp.value;
-  if(next!==v)onchange(next);
+  inp.value=next;
+  if(next!==v){v=next;onchange(next)}
  };
  return inp;
 }

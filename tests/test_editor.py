@@ -170,6 +170,12 @@ def test_editor():
         click('#gameBtn')
         click('#gLook');click('#gFrames')
         assert a.locator('[data-command="costume"]').count()==1
+        velocity=a.locator('[data-command="control"] input')
+        for value in ('15','10'):
+            velocity.fill(value);velocity.blur()
+            click('#gStep');a.keyboard.press('ArrowRight');click('#gStep')
+            assert a.inner_text('#gXY').split('　')[0]=='x '+value
+            click('#gReset')
         click('#gStep');a.keyboard.press('ArrowRight');click('#gStep')
         assert 'x 10　' in a.inner_text('#gXY')
         click('#gBooks')
