@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'">
 <title>ParaParaSketch | パラパラまんが工房</title>
-<style>:root{--ink:#25344c;--muted:#687990;--accent:#f46342;--edge:#d7e0e7;--pale:#ffede6;--blue:#eef4f7;--shadow:0 2px 4px #33496b09;--pad:clamp(12px,1.4vw,24px)}
+<style>:root{--ink:#25344c;--muted:#687990;--accent:#f46342;--edge:#d7e0e7;--pale:#ffede6;--blue:#eef4f7;--shadow:0 2px 4px #33496b09;--pad:14px}
 *{box-sizing:border-box}
-body{background:#f2f6f9;color:var(--ink);font:600 14px/1.45 "Yu Gothic UI","Meiryo","Noto Sans CJK JP",sans-serif;margin:0;height:100dvh;min-height:635px;min-width:820px;display:grid;grid-template-rows:66px minmax(0,1fr) auto;user-select:none}
+body{background:#f2f6f9;color:var(--ink);font:600 14px/1.45 "Yu Gothic UI","Meiryo","Noto Sans CJK JP",sans-serif;margin:0;height:100vh;height:var(--screen-height,100vh);min-height:635px;min-width:0;display:grid;grid-template-rows:66px minmax(0,1fr) auto;user-select:none}
 button,input{color:inherit;font:inherit}
 button,label,.row,.brand,nav,header,.bar,.project,.hint,.controls,.speed,i,h2,.measure{display:flex;align-items:center}
 button{white-space:nowrap;background:white;cursor:pointer;border:1px solid transparent;border-radius:10px;gap:7px;justify-content:center;padding:0 12px;height:38px;font-weight:700;transition:background .12s,border-color .12s}
@@ -35,7 +35,7 @@ main{display:grid;grid-template-columns:222px minmax(0,1fr);padding:14px var(--p
 aside{padding:14px 15px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow:auto!important;scrollbar-width:thin}
 h2,.settings label{font-size:13px;margin:0 0 9px;justify-content:space-between;font-weight:750}
 #tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#tools button{height:clamp(37px,5.2vh,55px);padding:0;gap:6px;font-size:13px;border:1px solid #e1e8ee;border-radius:10px}
+#tools button{height:42px;height:clamp(37px,5.2vh,55px);padding:0;gap:6px;font-size:13px;border:1px solid #e1e8ee;border-radius:10px}
 #tools button.on,#tools button.on:hover{background:var(--pale);border-color:#ff987d;color:#b83e1e;box-shadow:inset 0 0 0 .5px #ff987d}
 #tools button:last-child{font-size:11px;gap:3px}
 .group+.group{border-top:1px solid #e7ecf2;padding-top:12px}
@@ -98,7 +98,7 @@ input[type=range]{width:100%;height:18px;accent-color:var(--accent);margin:0;cur
 #remove{height:37px;width:38px;padding:0}
 #remove:hover{color:#c32b23;background:#fff1ec}
 #strip{display:flex;align-items:start;overflow-x:auto;gap:9px;padding:10px 2px 6px;scrollbar-width:thin;scrollbar-color:#bac9d5 transparent}
-.frame{position:relative;flex:none;width:clamp(94px,8.6vw,146px);height:auto;aspect-ratio:1.6;padding:3px;border:1.5px solid var(--edge);border-radius:9px;overflow:hidden}
+.frame{position:relative;flex:none;width:108px;width:clamp(94px,8.6vw,146px);height:auto;aspect-ratio:1.6;padding:3px;border:1.5px solid var(--edge);border-radius:9px;overflow:hidden}
 .frame canvas{width:100%;height:100%;border-radius:5px}
 .frame span{position:absolute;top:2px;left:2px;min-width:20px;line-height:18px;padding:0 4px;background:#e9eff3;color:#506079;font-size:11px;border-radius:5px}
 .frame.on{border:2px solid var(--accent);box-shadow:0 0 0 2px #ffddcf}
@@ -117,7 +117,7 @@ form{display:flex;justify-content:flex-end;gap:8px}
  main{padding-block:9px;gap:10px}
  aside{gap:7px;padding:10px 13px}
  .group+.group{padding-top:7px}h2{margin-bottom:6px}
- #tools{gap:4px}#tools button{height:clamp(31px,4.8vh,40px)}
+ #tools{gap:4px}#tools button{height:35px;height:clamp(31px,4.8vh,40px)}
  #colors{row-gap:6px}#colors button{width:21px;height:21px}
  #width{margin-bottom:1px}.settings label{margin:0}
  #work{grid-template-rows:42px minmax(0,1fr) 33px}
@@ -168,10 +168,159 @@ body>header[inert],body>main[inert],body>.timeline[inert]{opacity:1}
  #strip{padding-block:6px 4px}.frame{width:78px}
  .controls button,.reorder{height:32px}
 }
+/* Touch layout and Safari fallbacks. Keep the drawing area separate from scrolling controls. */
+body{-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+input[type=text],#name{-webkit-user-select:text;user-select:text;font-size:16px}
+button,input,a{touch-action:manipulation}
+#page,canvas{-webkit-touch-callout:none}
+#strip,#viewport,aside,dialog{-webkit-overflow-scrolling:touch}
+.familyLinks{flex:none;display:flex;flex-direction:column;line-height:1.7}
+.familyLinks a{font-size:11px;white-space:nowrap;text-decoration:none;color:#557487}
+.familyLinks a:first-child{font-size:13px;color:#216b64}
+.locked{pointer-events:none}
+dialog:not([open]),.touchHelp{display:none}
+dialog[open]{display:block;max-height:86vh;overflow:auto}
+dialog.fallback[open]{position:fixed;z-index:50;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;background:white}
+body.backdrop:after{content:"";position:fixed;top:0;bottom:0;left:0;right:0;z-index:49;background:#1a2e4759}
+.touch .touchHelp{display:block}
+#movie{width:100%;max-height:52vh;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.downloadLink{color:white;border-radius:10px;padding:8px 13px;background:var(--ink);text-decoration:none}
+#pan{background:#e0f3ed;color:#22766a;font-size:12px}
+#pan[aria-pressed=true]{background:#217c72;color:white}
+#toast{max-width:92vw;text-align:center}
+@supports not (aspect-ratio:1.6){
+ .frame{height:68px}
+ #desk{display:flex;align-items:center;justify-content:center}
+ .frame+.frame{margin-left:8px}
+ nav button+button,.controls>*+*,.brand>span,.speed>*+*,.ghost>*+*,.switch+span{margin-left:5px}
+ .row button+button{margin-left:3px}
+ .bar,.controls,header{justify-content:space-between}
+ button i:not(:only-child),.switch{margin-right:4px}
+ #custom{top:0;left:0}
+ #name{width:100%}
+ input[type=range]{-webkit-appearance:none}
+ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none}
+}
+@media(max-width:1250px){
+ .familyLinks+ .brand{font-size:22px}.familyLinks+.brand svg{display:none}
+ header{gap:10px}.project{padding-left:8px}nav button{padding:0 8px}
+}
+@media(max-width:1070px){
+ nav button:not(.icon) i,.project i{display:none}
+ .project{min-width:60px}.brand{font-size:20px}
+ #name{font-size:16px}.familyLinks+.brand{font-size:20px}
+}
+@media(max-width:920px){
+ .brand>span{display:none}
+ .brand svg{display:block;width:43px}.familyLinks+.brand{display:none}
+ #status{display:none}.project{min-width:40px}
+ .controls{gap:5px}#fps{width:80px}
+ .speed label,.add i{display:none}
+ .timeline{padding-inline:9px}.controls .add{padding-inline:11px}
+}
+@media(max-width:850px) and (orientation:portrait){
+ body{grid-template-rows:58px minmax(0,1fr) auto;min-height:770px}
+ main{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:9px;padding:8px 10px}
+ #work{grid-row:1;grid-template-rows:48px minmax(0,1fr) 38px}
+ aside{grid-row:2;display:grid;grid-template-columns:1.55fr 1fr .92fr;grid-template-rows:auto auto;grid-gap:4px 12px;padding:11px 14px;align-items:center}
+ .group+.group{border:none;padding:0}
+ aside .group:first-child{grid-column:1;grid-row:1/3}
+ #paint{grid-column:2;grid-row:1/3}
+ .settings{grid-column:3;grid-row:1}
+ #demo{grid-column:3;grid-row:2}
+ #tools{grid-template-columns:repeat(4,1fr);grid-gap:5px}
+ #tools button,#tools button:last-child{height:56px;flex-direction:column;font-size:12px;gap:3px}
+ #tools button:last-child{font-size:11px}
+ #colors{grid-gap:11px 6px}#colors button{width:27px;height:27px}
+ h2{margin-bottom:8px}
+ .timeline{margin:0 10px 10px;padding:8px 10px 5px}
+ #desk{padding:10px}.bar{padding:0 10px}
+ .frame{width:105px}
+}
+@media(max-width:710px){
+ :root{--pad:6px}body{grid-template-rows:auto minmax(0,1fr) auto;min-height:720px}
+ header{flex-wrap:wrap;gap:1px 7px;padding:4px 8px}
+ .brand{display:none}nav{width:100%;justify-content:space-between}
+ .familyLinks{flex-direction:row;align-items:center;gap:9px}.familyLinks a+a{margin-left:6px}
+ .project{border:none;flex:1}.project input{padding:3px;text-align:right}
+ nav button{padding:0 7px;font-size:13px;height:34px}
+ main{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:6px}
+ aside{grid-row:2;display:grid;grid-template-columns:1.18fr 1fr;grid-template-rows:auto auto;grid-gap:5px 12px;padding:8px}
+ aside .group:first-child{grid-column:1/3;grid-row:1}
+ #tools{grid-template-columns:repeat(4,1fr);grid-gap:4px}
+ #tools button,#tools button:last-child{height:32px;flex-direction:row;gap:3px;font-size:12px}
+ #tools button:last-child{font-size:10px}
+ #tools i svg{width:16px;height:16px}
+ aside h2{display:none}#paint h2{display:flex;margin-bottom:4px}
+ .group+.group{border:0;padding:0}
+ #paint{grid-column:1;grid-row:2/4}#colors{grid-gap:8px 4px}
+ #colors button{width:22px;height:22px}
+ .settings{grid-column:2;grid-row:2}.settings label{font-size:11px;margin:0}
+ #width{margin-bottom:0}#demo{grid-column:2;grid-row:3;min-height:24px;height:24px}
+ #work{grid-row:1;grid-template-rows:auto minmax(0,1fr) 29px}
+ #desk{padding:5px}.bar{padding:2px 4px;flex-wrap:wrap;gap:1px}
+ #opacity,.row #fit,#percent{display:none}
+ .ghost label{font-size:11px;gap:4px}.row button{padding:0 4px}
+ .hint{padding:0 6px;font-size:11px}#counter{font-size:11px}#begin{font-size:12px}
+ .controls{display:grid;grid-template-columns:auto 1fr auto auto;grid-gap:4px}
+ .controls .spacer{display:none}.timeline{margin:0 6px 5px;padding:5px}
+ .controls #play,.controls .add{height:35px;width:auto;padding:0 7px;font-size:12px}
+ .controls #play{grid-column:1;grid-row:1}
+ .controls #blank{grid-column:3;grid-row:1}.controls #copy{grid-column:4;grid-row:1}
+ .speed{grid-column:1/3;grid-row:2}.speed label{display:inline}
+ .controls .reorder{grid-column:3;grid-row:2;justify-content:space-around}
+ .controls #remove{grid-column:4;grid-row:2;width:100%}
+ .reorder,#remove{height:31px}.frame{width:77px}#strip{padding:6px 2px 3px}
+ #toast{width:max-content}.bar:has(#pan:not([hidden])) .ghost{order:3}
+ form{flex-wrap:wrap}dialog{padding:14px}dialog button{padding:0 7px}
+}
+@media(max-width:370px){
+ .controls .add,nav button{font-size:11px;padding:0 5px}
+ #tools button:last-child i{display:none}#colors button{width:18px;height:18px}
+ #fps{width:55px}
+}
+#work{grid-template-columns:minmax(0,1fr)}
+.hint,#hint,#viewport{min-width:0}
+.touch #name{font-size:16px}
+.touch .row button{min-width:34px}
+.touch #colors button{position:relative}
+.touch #colors button:after{content:"";position:absolute;top:-3px;bottom:-3px;left:-3px;right:-3px}
+@media(min-width:851px) and (max-height:780px) {
+ .touch #tools button{height:36px}
+ .touch #colors button{width:23px;height:23px}
+ .touch #colors{grid-row-gap:8px}
+ .touch .settings input{height:23px}
+ .touch #demo{min-height:32px}
+}
+@media(max-width:710px){
+ .touch .row button{min-width:29px}
+ .bar{gap:0}.bar .zoom{flex-shrink:0}
+ .touch #fit{display:none}
+ .hint #begin{font-size:11px}
+}
+@media(max-width:370px){
+ .touch .row button{min-width:25px;padding:0 3px}
+ .ghost label{font-size:10px}
+}
+#albumList{margin:10px 0;max-height:42vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.entry{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--edge);padding:7px 0}
+.entry>button:first-child{height:54px;flex:1;min-width:0;justify-content:start}
+.entry img{width:76px;height:auto;max-height:48px;border:1px solid var(--edge);margin-right:7px}
+.entry span{display:block;text-align:left;text-overflow:ellipsis;overflow:hidden;font-size:14px}
+.entry small{display:block;font-size:11px;color:var(--muted)}
+#album p,#albumInfo{font-size:13px}
+#album form{flex-wrap:wrap}
+
+#albumInfo{color:#246a59;font-weight:bold}
+
+@supports (width:clamp(1px,2vw,5px)){
+ @media(min-width:711px){:root{--pad:clamp(12px,1.4vw,24px)}}
+}
 </style>
 </head>
 <body>
 <header>
+ <!--FAMILY-->
  <div class="brand">
  <svg viewBox="0 0 64 56" width="53" height="48" aria-hidden="true">
  <g stroke="#24344b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#89deda" d="M13 9L49 4Q54 3 55 9L60 41L22 49Z"/><path fill="#ffcf56" d="M9 12L47 13Q51 13 51 18L50 43Q50 48 45 48L10 47Q5 47 6 42L6 17Q6 12 9 12Z"/><path fill="#fff" d="M5 36L17 47L6 46Z"/><path d="M17 24v3m21-3v3m-15 5q5 6 10 0" fill="none"/></g><path d="M12 31h6m20 0h5" stroke="#fc8061" stroke-width="4" stroke-linecap="round"/>
@@ -202,7 +351,7 @@ body>header[inert],body>main[inert],body>.timeline[inert]{opacity:1}
  <div class="bar">
  <div class="row"><button id="undo" title="元に戻す（Ctrl+Z）"><i data-i="undo"></i><span>戻す</span></button><button id="redo" title="やり直す（Ctrl+Y）"><i data-i="redo"></i></button><button id="clear" title="このコマをまっ白にする"><i data-i="clear"></i><span>全消し</span></button></div>
  <div class="row ghost"><label><input id="onion" type="checkbox" checked><span class="switch"></span>前の絵をうすく</label><input type="range" min="5" max="80" step="5" value="25" id="opacity" aria-label="前の絵の濃さ"><output id="percent">25%</output></div>
- <div class="row zoom"><button id="out" aria-label="縮小"><i data-i="minus"></i></button><button id="fit" title="画面に合わせる">100%</button><button id="in" aria-label="拡大"><i data-i="plus"></i></button></div>
+ <div class="row zoom"><button id="pan" hidden title="用紙を動かす" aria-pressed="false">紙を動かす</button><button id="out" aria-label="縮小"><i data-i="minus"></i></button><button id="fit" title="画面に合わせる">100%</button><button id="in" aria-label="拡大"><i data-i="plus"></i></button></div>
  </div>
  <div id="viewport"><div id="desk"><div id="page"><canvas id="screen" width="960" height="600" aria-label="お絵描き用紙"></canvas><div id="marquee"></div><div id="cursor"></div></div></div></div>
  <div class="hint"><strong id="counter"></strong><span id="hint"></span><button id="begin">自分で描く <i data-i="right"></i></button></div>
@@ -220,22 +369,29 @@ body>header[inert],body>main[inert],body>.timeline[inert]{opacity:1}
  </div>
  <div id="strip" aria-label="コマ一覧"></div>
 </section>
-<input type="file" id="file" accept=".para,.json,application/json" hidden>
+<input type="file" id="file" accept=".para,.json,application/json,application/octet-stream" hidden>
 <dialog id="guide">
 <h1>パラパラまんがを作ろう</h1>
+<p class="touchHelp">指で紙をなぞると描けるよ。拡大したら「紙を動かす」を押して、見たいところまで紙をずらそう。もう一度押すと絵が描けるよ。</p>
 <ol>
-<li><b>「新しく描く」で、丸をひとつ描こう。</b><br>「まる」を選び、マウスを押したまま斜めに引く。Shift キーを押すと、まんまるになるよ。</li>
+<li><b>「新しく描く」で、丸をひとつ描こう。</b><br>「まる」を選び、指かマウスで斜めに引く。Shift キーを押すと、まんまるになるよ。</li>
 <li><b>「白紙を追加」で、次の絵に進もう。</b><br>前の絵がうすく見えるよ。丸を少し右にずらして描いてみよう。うすい絵は再生すると消えるよ。</li>
 <li><b>「コマをコピー」でもっとかんたんに。</b><br>コピーしたら、そのままドラッグして絵を動かせるよ。顔だけ動かしたいときは「囲んで移動」で顔を囲み、中を引っぱろう。選び直すには囲みの外をクリック。</li>
 <li><b>「再生」で動かそう！</b><br>最後の次は最初に戻るよ。止まる時間を長くしたいところでは、同じ絵を何枚かコピーしてみよう。</li>
 </ol>
 <p>線がふるえるときは「手ぶれ補正」を強くして、ゆっくり描こう。拡大したら、マウスの中央ボタンを押しながら動かすと紙をずらせるよ。</p>
-<p><b>続きは「保存」で .para、見せるときは「GIFにする」。</b><br>どちらもダウンロードされるよ。次は「開く」で .para を選ぼう。ブラウザーの自動保存は直近の1作品だけ。大切な作品は必ずファイルにも保存しよう。</p>
+<p><b>続きは「保存」で .para、見せるときは「GIFにする」。</b><br>保存方法は端末によって変わるよ。次は「開く」で .para を選ぼう。ブラウザーの自動保存はこの端末の直近の1作品だけ。大切な作品は必ずファイルにも保存しよう。</p>
 <p class="keys">Space 再生 ／ ← → 前後のコマ ／ N 白紙 ／ D コピー ／ Ctrl+Z 戻す ／ Ctrl+Y やり直す ／ Ctrl+S 保存 ／ Esc 選択を解除</p>
 <form method="dialog"><button class="primary">わかった！</button></form>
 </dialog>
 <dialog id="replace"><h1>今の作品をどうする？</h1><p>別の作品に切り替えると、自動保存も入れ替わります。続きが描けるように、今の作品をファイルに保存できます。</p>
 <form method="dialog"><button value="cancel" autofocus>やめる</button><button value="skip">保存せず進む</button><button value="save" class="dark">保存して進む</button></form></dialog>
+<dialog id="album"><h1>この端末の作品棚</h1>
+<p>このブラウザーだけで開けます。サイトデータを消すと作品も消えます。大切なアニメは GIF でも残そう。</p>
+<div id="albumInfo" role="status"></div><div id="albumList"></div>
+<form method="dialog"><button id="albumClose">閉じる</button><button type="button" id="importFile" class="dark">ファイルから開く</button></form></dialog>
+<dialog id="preview"><h1>アニメができたよ</h1><img id="movie" alt="書き出したアニメ"><p>絵を長押しして保存するか、下のボタンからダウンロードしよう。</p><form method="dialog"><button>閉じる</button><a id="gifLink" class="downloadLink">GIFを保存</a></form></dialog>
+<noscript>絵を描くには JavaScript を有効にして、このページを開き直してください。</noscript>
 <div id="toast" role="status"></div>
 <script>
 'use strict';
@@ -270,12 +426,39 @@ function icon(key) {
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';
 }
 document.querySelectorAll('[data-i]').forEach(el=> el.innerHTML=icon(el.dataset.i));
-const W=960,H=600,MAX=80;
+const touchDevice=navigator.maxTouchPoints>0 || 'ontouchstart' in window;
+const oldTouch=touchDevice&&!window.PointerEvent;
+const W=960,H=600,MAX=oldTouch?24:80;
+if(touchDevice)document.body.classList.add('touch');
+let panMode=false;
+function panButton(on){
+  panMode=on&&zoom>1;
+  $('pan').hidden=zoom<=1||!touchDevice;
+  $('pan').setAttribute('aria-pressed',String(panMode));
+  $('pan').textContent=panMode?'描くに戻る':'紙を動かす';
+}
+$('pan').onclick=()=>panButton(!panMode);
 function paper(source) {
   const c=document.createElement('canvas');
   c.width=W; c.height=H;
   if(source) c.getContext('2d').drawImage(source,0,0);
   return c;
+}
+
+function block(el,value){
+  el.inert=value;
+  el.classList.toggle('locked',value);
+}
+function show(d){
+  if(typeof d.showModal==='function'){d.showModal();return}
+  d.setAttribute('open','');d.classList.add('fallback');
+  document.body.classList.add('backdrop');
+  d.querySelector('form').onclick=e=>{
+    const button=e.target.closest('button');if(!button||button.type==='button')return;
+    e.preventDefault();d.returnValue=button.value;
+    d.removeAttribute('open');document.body.classList.remove('backdrop');
+    d.dispatchEvent(new Event('close'));
+  };
 }
 
 // Each drawing is an independent transparent frame, just like a child's drawing.
@@ -389,7 +572,7 @@ function note(s,ms=2300){
 }
 function setTool(id){
   if(active || playing)return;
-  tool=id;box=null;markBox();
+  panButton(false);tool=id;box=null;markBox();
   for(const b of $('tools').children)b.setAttribute('aria-pressed',b.classList.toggle('on',b.dataset.tool===id));
   screenCanvas.style.cursor=tool==='move'?'move':tool==='fill'?'cell':'crosshair';
   $('cursor').style.display='none';hint();
@@ -436,10 +619,17 @@ function layout(){
 }
 function magnify(factor){
   const x=(view.scrollLeft+view.clientWidth/2)/view.scrollWidth,y=(view.scrollTop+view.clientHeight/2)/view.scrollHeight;
-  zoom=clamp(factor,1,5);layout();view.scrollLeft=view.scrollWidth*x-view.clientWidth/2;view.scrollTop=view.scrollHeight*y-view.clientHeight/2;
+  zoom=clamp(factor,1,5);panButton(panMode);layout();view.scrollLeft=view.scrollWidth*x-view.clientWidth/2;view.scrollTop=view.scrollHeight*y-view.clientHeight/2;
 }
 $('fit').onclick=()=>magnify(1);$('in').onclick=()=>magnify(zoom+.5);$('out').onclick=()=>magnify(zoom-.5);
-new ResizeObserver(layout).observe(view);
+function resize(){
+  document.body.style.setProperty('--screen-height',window.innerHeight+'px');
+  requestAnimationFrame(layout);
+}
+window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',()=>setTimeout(resize,300));
+if(window.ResizeObserver)new ResizeObserver(layout).observe(view);
+resize();
 function markBox(){
   const b=$('marquee');
   b.style.display=box && !playing?'block':'none';
@@ -460,7 +650,7 @@ function hint(){
 }
 function focusFrame(){
   const strip=$('strip'), b=strip.children[at];
-  strip.querySelector('.on')?.classList.remove('on');b.classList.add('on');
+  const selected=strip.querySelector('.on');if(selected)selected.classList.remove('on');b.classList.add('on');
   const x=b.getBoundingClientRect(),r=strip.getBoundingClientRect();
   if(x.right>r.right-3)strip.scrollLeft+=x.right-r.right+4;
   else if(x.left<r.left+3)strip.scrollLeft+=x.left-r.left-4;
@@ -471,7 +661,9 @@ function focusFrame(){
 }
 const thumbnails=new WeakMap();
 function timeline(){
-  const strip=$('strip'),scroll=strip.scrollLeft;strip.replaceChildren();
+  const strip=$('strip'),scroll=strip.scrollLeft;// Release old thumbnail surfaces promptly on memory-constrained tablets.
+  for(const old of strip.querySelectorAll('canvas'))old.width=0;
+  strip.textContent='';
   frames.forEach((c,i)=>{
     const b=document.createElement('button');b.className='frame';b.title=(i+1)+' コマ目';
     b.innerHTML='<canvas width="240" height="150"></canvas><span>'+(i+1)+'</span>';
@@ -495,9 +687,20 @@ $('strip').onwheel=e=>{
 function jump(i){if(active||busy)return;stop();at=clamp(i,0,frames.length-1);box=null;focusFrame()}
 // Frame canvases are immutable once committed. History only copies the list of references.
 function state(){return {frames:frames.slice(),at}}
+function releaseOld(list){
+  if(!touchDevice||!list.length)return;
+  const keep=new Set(frames);
+  for(const h of undo.concat(redo))for(const c of h.frames)keep.add(c);
+  for(const h of list)for(const c of h.frames)if(!keep.has(c)&&c.width){
+    c.width=0;
+    if(thumbnails.has(c))thumbnails.get(c).width=0;
+  }
+}
 function edit(fn){
-  undo.push(state());if(undo.length>40)undo.shift();redo=[];
-  fn();changed();timeline();
+  undo.push(state());const expired=redo.slice();
+  if(undo.length>(oldTouch?10:40))expired.push(undo.shift());
+  redo=[];
+  fn();releaseOld(expired);changed();timeline();
 }
 function travel(from,to){
   if(active||busy||!from.length)return;
@@ -523,7 +726,7 @@ function swap(d){
 $('back').onclick=()=>swap(-1);$('forward').onclick=()=>swap(1);
 function playbackUI(){
   $('play').innerHTML='<i>'+icon(playing?'stop':'play')+'</i>'+(playing?'停止':'再生');
-  for(const id of ['blank','copy','clear','tools','paint','plusFrame'])$(id).inert=playing;
+  for(const id of ['blank','copy','clear','tools','paint','plusFrame'])block($(id),playing);
   $('cursor').style.display='none';focusFrame();
 }
 function stop(){if(playing){playing=false;cancelAnimationFrame(clock);playbackUI()}}
@@ -589,7 +792,7 @@ function flood(c,p){
   g.putImageData(img,0,0);return true;
 }
 function brush(e){
-  if(playing||!['pen','eraser'].includes(tool))return;
+  if(playing||e.pointerType==='touch'||e.pointerType==='pen'||!['pen','eraser'].includes(tool))return;
   const p=point(e),s=+$('width').value;
   Object.assign($('cursor').style,{display:'block',left:p.x/W*100+'%',top:p.y/H*100+'%',width:s/W*100+'%',height:s/H*100+'%'});
 }
@@ -597,13 +800,13 @@ screenCanvas.onpointerleave=()=>$('cursor').style.display='none';
 screenCanvas.oncontextmenu=e=>e.preventDefault();
 screenCanvas.onpointerdown=e=>{
   if(active||playing||busy||e.button>1)return;
-  e.preventDefault();document.activeElement.blur();screenCanvas.setPointerCapture(e.pointerId);
+  e.preventDefault();document.activeElement.blur();if(!e.legacy&&screenCanvas.setPointerCapture)screenCanvas.setPointerCapture(e.pointerId);
   const p=point(e);
-  if(e.button===1){
+  if(e.button===1||panMode){
     active={id:e.pointerId,mode:'pan',x:e.clientX+view.scrollLeft,y:e.clientY+view.scrollTop};return;
   }
   if(tool==='fill'){
-    const c=paper(cur());if(flood(c,p))edit(()=>frames[at]=c);return;
+    const c=paper(cur());if(flood(c,p))edit(()=>frames[at]=c);else c.width=0;return;
   }
   const mode=tool==='select'?(between(p,box)?'move':'outline'):tool;
   active={mode,id:e.pointerId,start:p,area:box,last:p,points:[p],work:paper(cur()),width:+$('width').value,smooth:+$('smooth').value};
@@ -615,6 +818,7 @@ function preview(e,finish=false){
   if(a.mode==='pan'){view.scrollLeft=a.x-e.clientX;view.scrollTop=a.y-e.clientY;return}
   if(a.mode==='outline'){box=bounds(s,p);markBox();return}
   if(a.mode==='move'){
+    if(touchDevice)a.work.width=0;
     a.work=moved(cur(),a.area,dx,dy);a.shifted=!!(dx||dy);box=offset(a.area,dx,dy);
     render(a.work);return;
   }
@@ -662,18 +866,18 @@ screenCanvas.onpointermove=e=>{
   brush(e);
 };
 screenCanvas.onpointerup=e=>{
-  if(active?.id!==e.pointerId)return;
+  if(!active||active.id!==e.pointerId)return;
   preview(e,true);const a=active;active=null;
   if(box&&(!box.w||!box.h))box=null;
   markBox();
-  if(a.mode==='pan'||a.mode==='outline'||(a.mode==='move'&&!a.shifted))return;
+  if(a.mode==='pan'||a.mode==='outline'||(a.mode==='move'&&!a.shifted)){if(a.work)a.work.width=0;return}
   edit(()=>frames[at]=a.work);
 };
 function cancelStroke(){
   if(!active)return;
-  box=active.area||null;active=null;render();
+  box=active.area||null;if(active.work)active.work.width=0;active=null;render();
 }
-screenCanvas.onlostpointercapture=screenCanvas.onpointercancel=e=>{if(active?.id===e.pointerId)cancelStroke()};
+screenCanvas.onlostpointercapture=screenCanvas.onpointercancel=e=>{if(active&&active.id===e.pointerId)cancelStroke()};
 document.addEventListener('keydown',e=>{
   if(e.isComposing||busy||document.querySelector('dialog[open]')||e.target===$('name'))return;
   if(e.key==='Escape'){cancelStroke();stop();box=null;render();return}
@@ -693,6 +897,21 @@ document.addEventListener('keydown',e=>{
   else if(key==='?')$('help').click();else return;
   e.preventDefault();
 });
+// Classic Safari exposes Touch Events but no Pointer Events.
+if(!window.PointerEvent){
+  for(const pair of [['start','down'],['move','move'],['end','up'],['cancel','cancel']]){
+    screenCanvas.addEventListener('touch'+pair[0],e=>{
+      e.preventDefault();
+      for(let i=0;i<e.changedTouches.length;i++){
+        const t=e.changedTouches[i];
+        if(active && t.identifier!==active.id)continue;
+        screenCanvas['onpointer'+pair[1]]({legacy:true,pointerId:t.identifier,pointerType:'touch',
+          clientX:t.clientX,clientY:t.clientY,button:0,preventDefault:()=>{}});
+      }
+    },{passive:false});
+  }
+}
+window.addEventListener('blur',cancelStroke);
 
 // GIF89a with a local 256-colour table per frame and a looping application block.
 function indexed(image){
@@ -759,6 +978,65 @@ async function animatedGIF(drawings,fps){
   parts.push(u8([59]));return new Blob(parts,{type:'image/gif'});
 }
 
+// A small, private shelf for Safari versions without file downloads.
+const shelf=touchDevice&&(!('download' in document.createElement('a'))||oldTouch);
+if(touchDevice)$('file').removeAttribute('accept');
+if(shelf){
+  $('replace').querySelector('p').textContent='別の作品に切り替える前に、今の絵をこのブラウザーの作品棚に保存できます。';
+  $('guide').querySelector('.touchHelp').textContent+=' 「保存」でこのブラウザーの作品棚に残せるよ。「開く」で作品棚から選んでね。';
+  $('guide').querySelector('.keys').previousElementSibling.textContent='「GIFにする」で動画を表示し、長押しで画像を保存できます。作品棚はこのブラウザーだけのものです。履歴やサイトデータを消すと、作品も消えることがあります。';
+}
+async function shelfOp(action,key,data){
+  const con=await db();
+  return new Promise((ok,fail)=>{
+    const tx=con.transaction('work',action==='get'||action==='getAllKeys'?'readonly':'readwrite'),s=tx.objectStore('work');
+    const req=action==='getAllKeys'?s.getAllKeys():action==='put'?s.put(data,key):s[action](key);
+    tx.oncomplete=()=>ok(req.result);tx.onabort=tx.onerror=()=>fail(Error('storage'));
+  });
+}
+async function keep(){
+  try{
+    const now=Date.now(),key='book-'+now;
+    await shelfOp('put',key,pack());
+    dirty=false;note('このブラウザーの作品棚に保存したよ。');return true;
+  }catch(error){note('保存できませんでした。空き容量やブラウザーの設定を確認してね。',4500);return false}
+}
+function closeShelf(){
+  const d=$('album');
+  if(d.classList.contains('fallback'))$('albumClose').click();else d.close();
+}
+async function openShelf(){
+  stop();const list=$('albumList');list.textContent='';
+  show($('album'));$('albumInfo').textContent='読み込み中…';
+  try{
+    const keys=(await shelfOp('getAllKeys')).filter(k=>String(k).indexOf('book-')===0).reverse();
+    $('albumInfo').textContent=keys.length?'開きたい作品を選ぼう。':'まだ作品はありません。「保存」でここに残せるよ。';
+    for(const key of keys){
+      if(!$('album').hasAttribute('open'))break;
+      const book=await shelfOp('get',key);
+      if(!book)continue;
+      const row=document.createElement('div'),item=document.createElement('button'),img=new Image(),label=document.createElement('span'),time=document.createElement('small'),del=document.createElement('button');
+      row.className='entry';img.src=book.frames[0];img.alt='';
+      label.textContent=book.title||'まんが';
+      time.textContent=new Date(+key.slice(5)).toLocaleString('ja-JP')+' ・ '+book.frames.length+'コマ';
+      label.append(time);item.append(img,label);del.textContent='削除';
+      item.onclick=async()=>{
+        closeShelf();if(!await allowReplace())return;
+        lock(true);
+        try{install(...await unpack(await shelfOp('get',key)));changed();dirty=false}
+        catch(error){note('この作品を開けませんでした。')}finally{lock(false)}
+      };
+      del.onclick=async()=>{
+        if(!confirm('作品棚から「'+label.firstChild.textContent+'」を削除しますか？'))return;
+        try{await shelfOp('delete',key);row.remove();$('albumInfo').textContent='作品棚から削除しました。'}
+        catch(error){$('albumInfo').textContent='削除できませんでした。'}
+      };
+      row.append(item,del);list.append(row);
+    }
+  }catch(error){$('albumInfo').textContent='作品棚を開けません。ブラウザーの設定を確認してね。'}
+}
+$('importFile').onclick=()=>{closeShelf();$('file').click()};
+
 // The portable file contains only the project's name, tempo and PNG frames.
 const cache=new WeakMap();
 function pack(){
@@ -766,7 +1044,7 @@ function pack(){
     frames:frames.map(c=>{if(!cache.has(c))cache.set(c,c.toDataURL('image/png'));return cache.get(c)})};
 }
 async function unpack(value){
-  if(value?.format!=='ParaParaSketch'||value.version!==1||
+  if(!value||value.format!=='ParaParaSketch'||value.version!==1||
     !Array.isArray(value.frames)||!value.frames.length||value.frames.length>MAX||
     !Number.isInteger(value.fps)||value.fps<1||value.fps>24||typeof value.title!=='string')throw Error('format');
   const result=[];
@@ -774,7 +1052,8 @@ async function unpack(value){
     if(typeof data!=='string'||data.length>4000000||!data.startsWith('data:image/png;base64,iVBORw0KGgo'))throw Error('PNG');
     const head=atob(data.slice(22,54)),view=new DataView(Uint8Array.from(head,ch=>ch.charCodeAt(0)).buffer);
     if(view.getUint32(12)!==0x49484452||view.getUint32(16)!==W||view.getUint32(20)!==H)throw Error('dimensions');
-    const img=new Image();img.src=data;await img.decode();
+    const img=new Image();
+    await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=data});
     if(img.naturalWidth!==W||img.naturalHeight!==H)throw Error('size');
     result.push(paper(img));
   }
@@ -786,6 +1065,7 @@ function download(blob,suffix){
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 function saveFile(){
+  if(shelf)return keep();
   if(active||busy)return;
   download(new Blob([JSON.stringify(pack())],{type:'application/octet-stream'}),'.para');
   dirty=false;note('作品のダウンロードを開始したよ。「開く」で続きが描けるよ。');
@@ -811,7 +1091,7 @@ async function autosave(){
   clearTimeout(autoTimer);autoTimer=null;
   const id=revision;
   try{await draft(pack());if(id===revision)$('status').textContent='自動保存済み'}
-  catch{if(id===revision)$('status').textContent='「保存」してね'}
+  catch(error){if(id===revision)$('status').textContent='「保存」してね'}
 }
 function changed(){
   dirty=true;sample=false;revision++;hint();$('status').textContent='自動保存中…';
@@ -823,7 +1103,7 @@ window.addEventListener('beforeunload',e=>{
 });
 function install(drawings,title,speed,index=0,example=false){
   stop();clearTimeout(autoTimer);autoTimer=null;revision++;
-  frames=drawings;at=index;sample=example;undo=[];redo=[];box=null;dirty=false;
+  const old=undo.concat(redo,[state()]);frames=drawings;at=index;sample=example;undo=[];redo=[];box=null;dirty=false;releaseOld(old);
   $('name').value=title;$('fps').value=speed;$('onion').checked=true;
   $('status').textContent=example?'お手本':'';
   setTool('pen');choose(colors[0]);settings();magnify(1);timeline();playbackUI();
@@ -832,38 +1112,53 @@ function demo(){install(Array.from({length:10},(_,i)=>rabbit(i)),'うさぎの�
 async function allowReplace(){
   if(active||busy)return false;
   stop();if(!dirty)return true;
-  const d=$('replace');d.returnValue='cancel';d.showModal();
+  const d=$('replace');d.returnValue='cancel';show(d);
   const answer=await new Promise(r=>d.addEventListener('close',()=>r(d.returnValue),{once:true}));
-  if(answer==='save')saveFile();
+  if(answer==='save'){if(shelf)return await keep();saveFile()}
   return answer==='skip'||answer==='save';
 }
 function lock(value){
-  busy=value;for(const el of document.querySelectorAll('body > header,body > main,body > .timeline'))el.inert=value;
+  busy=value;for(const el of document.querySelectorAll('body > header,body > main,body > .timeline'))block(el,value);
 }
 $('new').onclick=$('begin').onclick=async()=>{
   if(!await allowReplace())return;
   install([paper()],'はじめてのまんが',8);changed();dirty=false;
 };
 $('demo').onclick=async()=>{if(await allowReplace())demo()};
-$('help').onclick=()=>{stop();$('guide').showModal()};
-$('open').onclick=()=>{stop();$('file').click()};
+$('help').onclick=()=>{stop();show($('guide'))};
+$('open').onclick=shelf?openShelf:()=>{stop();$('file').click()};
+function readFile(file){
+  return new Promise((ok,fail)=>{
+    const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsText(file);
+  });
+}
 $('file').onchange=async e=>{
   const file=e.target.files[0];e.target.value='';if(!file)return;
   lock(true);let project;
   try{
     if(file.size>160*1024*1024)throw Error('size');
-    project=await unpack(JSON.parse(await file.text()));
-  }catch{note('開けませんでした。保存した .para ファイルを選んでね。',4000);return}
+    const raw=JSON.parse(await readFile(file));
+    if(raw && Array.isArray(raw.frames)&&raw.frames.length>MAX){note('この端末では '+MAX+' コマまで開けます。');return}
+    project=await unpack(raw);
+  }catch(error){note('開けませんでした。保存した .para ファイルを選んでね。',4000);return}
   finally{lock(false)}
-  if(!await allowReplace())return;
+  if(!await allowReplace()){releaseOld([{frames:project[0]}]);return}
   install(...project);changed();dirty=false;note('作品を開いたよ。');
 };
-$('save').onclick=saveFile;
+$('save').onclick=shelf?keep:saveFile;
 $('gif').onclick=async()=>{
   if(active||busy)return;
   stop();lock(true);
-  try{download(await animatedGIF(frames,+$('fps').value),'.gif');note('GIFのダウンロードを開始したよ。')}
-  catch{note('GIFを作れませんでした。作品を保存してから、もう一度試してね。')}
+  try{const blob=await animatedGIF(frames,+$('fps').value);
+    if(touchDevice){
+      clearTimeout(toastTimer);$('toast').classList.remove('show');
+      const link=$('gifLink'),url=URL.createObjectURL(blob);
+      link.href=url;link.download=($('name').value||'まんが')+'.gif';
+      $('movie').src=url;
+      $('preview').addEventListener('close',()=>{URL.revokeObjectURL(url);$('movie').removeAttribute('src')},{once:true});
+      show($('preview'));
+    }else{download(blob,'.gif');note('GIFのダウンロードを開始したよ。')}}
+  catch(error){note('GIFを作れませんでした。作品を保存してから、もう一度試してね。')}
   finally{lock(false)}
 };
 async function start(){
@@ -872,7 +1167,7 @@ async function start(){
     const saved=await draft();
     if(saved){install(...await unpack(saved));dirty=true;$('status').textContent='自動保存済み'}
     else demo();
-  }catch{demo();note('自動保存を開けませんでした。「保存」で作品を残してね。',4500)}
+  }catch(error){demo();note('自動保存を開けませんでした。「保存」で作品を残してね。',4500)}
   finally{lock(false)}
 }
 start();

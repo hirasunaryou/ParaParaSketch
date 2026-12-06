@@ -2,6 +2,14 @@
 
 マウスで絵を描いて、少しずつ動かして、パラパラまんがにしよう。
 
+**[Web 版を開く · 家族のまなび帳](https://hirasunaryou.github.io/for_KT_family/study/programming/para-para-sketch/)**
+
+iPad は Safari で上のリンクを開くと、指で絵を描けます。縦向きなら道具は下、横向きなら左です。拡大すると「紙を動かす」で表示位置を変えられます。GIF はプレビューから長押しや保存ボタンで保存します。
+
+[さらに古い端末用の軽量版](https://hirasunaryou.github.io/for_KT_family/study/programming/para-para-sketch/lite.html) もあります。通常版が起動できない場合はこちらを試してください。640×400、24コマで、ペン・消しゴム・移動・前の絵の表示・再生に対応します。軽量版は作業中の下書きと手動保存1件をブラウザーに保管し、静止画を長押しで取り出せます。通常版と作品は別で、軽量版には GIF 出力と .para ファイルの入出力がありません。
+
+作品は端末ごとに保存されます。Windows から続きを持っていく場合は、保存した `.para` を iPad に転送して「開く」で選んでください。古いタッチ端末で「作品棚」が表示された場合は「ファイルから開く」を使います。作品棚のデータはブラウザーを初期化すると消えるため、完成したアニメは GIF でも残しましょう。旧式のタッチ操作を使う端末ではメモリー節約のため24コマ、取り消し10回までです。
+
 **[Windows 用 ZIP をダウンロード](https://github.com/hirasunaryou/ParaParaSketch/archive/refs/heads/main.zip)**
 
 1. ZIP を右クリックして「すべて展開」を選びます。
