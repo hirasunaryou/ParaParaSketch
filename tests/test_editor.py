@@ -139,7 +139,7 @@ def test_editor():
             a.set_viewport_size({'width':w,'height':h});a.wait_for_timeout(150)
             assert js("['aside','header','.controls','.bar','#viewport'].every(s=>{const el=document.querySelector(s);return el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1})")
         click('#historyBtn')
-        assert a.locator('.logCard').count()==4
+        assert a.locator('.logCard').count()==5
         click('#dismiss')
         click('#stampBtn')
         assert a.locator('#stampShelf button').count()==12
@@ -158,7 +158,7 @@ def test_editor():
             assert im.info['duration']==500
         data=download('save','.para')
         stored=json.loads(data.read_text(encoding='utf-8'))
-        assert stored['appVersion']=='1.3.0' and stored['fps']==60 and len(stored['frames'])==3
+        assert stored['appVersion']=='1.4.0' and stored['fps']==60 and len(stored['frames'])==3
         click('#new')
         assert js('!plan.on')
         a.set_input_files('#file',data)
@@ -190,6 +190,19 @@ def test_editor():
         a.locator('#gCover').wait_for(state='hidden')
         assert a.locator('[data-command="costume"]').count()==1
         click('#gBack')
+        assert js('JSON.stringify(pack())')==before
+        click('#physicsBtn')
+        click('#bJelly')
+        assert js("document.getElementById('bSoft').value")=='100'
+        click('#bFlip')
+        wait("!document.getElementById('bPeak').disabled && +document.getElementById('bSeek').max >= 16")
+        click('#bPeak')
+        click('#bPrev')
+        assert js("document.getElementById('bLive').textContent")=='巻き戻し'
+        click('#bNext')
+        click('#bAdd')
+        assert js("pack().frames.length")==len(json.loads(before)['frames'])+8
+        click('#undo')
         assert js('JSON.stringify(pack())')==before
         print('Drawing, movement, history, save, restore, clean GIF, layout OK')
         assert not errors,errors
